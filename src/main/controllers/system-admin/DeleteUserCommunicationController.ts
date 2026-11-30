@@ -93,11 +93,16 @@ export default class DeleteUserCommunicationController {
                         ...cloneDeep(i18n),
                         header: userCommunicationManagementService.getTableHeaders().slice(0, 3),
                         userCommunicationData: userCommunicationManagementService
-                            .fetchUserCommunicationSummary(userCommunication, req.lng, i18n['typeOfCommunicationValues'], {
-                                roles: i18n['roles'],
-                                provenances: i18n['provenances'],
-                                venues: venueMap,
-                            })
+                            .fetchUserCommunicationSummary(
+                                userCommunication,
+                                req.lng,
+                                i18n['typeOfCommunicationValues'],
+                                {
+                                    roles: i18n['roles'],
+                                    provenances: i18n['provenances'],
+                                    venues: venueMap,
+                                }
+                            )
                             .map(row => row.slice(0, 3)),
                         userCommunicationId,
                         displayError: true,

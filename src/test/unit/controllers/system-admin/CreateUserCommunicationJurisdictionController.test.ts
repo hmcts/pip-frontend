@@ -92,10 +92,7 @@ describe('Create user communication jurisdiction controller', () => {
                     sinon.match(args => {
                         const keys = Object.keys(args.jurisdictionLookup);
                         return (
-                            keys[0] === 'Civil' &&
-                            keys[1] === 'Family' &&
-                            keys[2] === 'Tribunal' &&
-                            keys[3] === 'Crime'
+                            keys[0] === 'Civil' && keys[1] === 'Family' && keys[2] === 'Tribunal' && keys[3] === 'Crime'
                         );
                     })
                 );
@@ -146,15 +143,21 @@ describe('Create user communication jurisdiction controller', () => {
                 Civil: 'High Court',
             };
 
-            responseMock.expects('cookie').once().withArgs('formCookie', sinon.match(value => {
-                const parsed = JSON.parse(value);
-                return (
-                    parsed.subJurisdictions[0] === 'Civil' &&
-                    parsed.subJurisdictions[1] === 'Crime' &&
-                    parsed.subJurisdictions[2] === 'Crown Court' &&
-                    parsed.subJurisdictions[3] === 'High Court'
+            responseMock
+                .expects('cookie')
+                .once()
+                .withArgs(
+                    'formCookie',
+                    sinon.match(value => {
+                        const parsed = JSON.parse(value);
+                        return (
+                            parsed.subJurisdictions[0] === 'Civil' &&
+                            parsed.subJurisdictions[1] === 'Crime' &&
+                            parsed.subJurisdictions[2] === 'Crown Court' &&
+                            parsed.subJurisdictions[3] === 'High Court'
+                        );
+                    })
                 );
-            }));
             responseMock.expects('redirect').once().withArgs('/create-user-communication-summary');
 
             await createUserCommunicationJurisdictionController.post(request, response);
