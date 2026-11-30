@@ -36,11 +36,7 @@ describe('User communication management service', () => {
                 .stub(UserCommunicationRequests.prototype, 'updateUserCommunication')
                 .resolves({ id: '123' });
             const formData = { bannerMessage: 'test', typeOfCommunication: 'ALL_USERS' };
-            const result = await userCommunicationManagementService.updateUserCommunication(
-                formData,
-                '123',
-                'userId'
-            );
+            const result = await userCommunicationManagementService.updateUserCommunication(formData, '123', 'userId');
             expect(result).to.deep.equal({ id: '123' });
             expect(updateStub.calledOnce).to.be.true;
             updateStub.restore();
