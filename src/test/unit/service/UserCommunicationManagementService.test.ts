@@ -25,13 +25,19 @@ describe('User communication management service', () => {
             expect(result.welshMessage).to.equal(formData.bannerMessageWelsh);
             expect(result.audienceType).to.equal(formData.typeOfCommunication);
             expect(result.venues).to.deep.equal(formData.venues, 'Venues should be preserved');
-            expect(result.userProvenances).to.deep.equal(formData.userProvenances, 'User provenances should be preserved');
+            expect(result.userProvenances).to.deep.equal(
+                formData.userProvenances,
+                'User provenances should be preserved'
+            );
             expect(result.userRoles).to.deep.equal(formData.userRoles, 'User roles should be preserved');
-            expect(result.subJurisdictions).to.deep.equal(formData.subJurisdictions, 'Sub jurisdictions should be preserved');
+            expect(result.subJurisdictions).to.deep.equal(
+                formData.subJurisdictions,
+                'Sub jurisdictions should be preserved'
+            );
         });
 
         it('should default audience data to empty arrays if missing', () => {
-             const formData = {
+            const formData = {
                 bannerMessage: 'message',
                 bannerMessageWelsh: 'welshMessage',
                 typeOfCommunication: 'ALL_USERS',
@@ -57,7 +63,9 @@ describe('User communication management service', () => {
                 venues: [],
                 subJurisdictions: [],
             };
-            const getByIdStub = sinon.stub(UserCommunicationRequests.prototype, 'getUserCommunicationById').resolves(userCommunication);
+            const getByIdStub = sinon
+                .stub(UserCommunicationRequests.prototype, 'getUserCommunicationById')
+                .resolves(userCommunication);
 
             const result = await userCommunicationManagementService.getFormDataById('123', 'adminId');
             expect(result.userCommunicationId).to.equal('123');
@@ -69,7 +77,9 @@ describe('User communication management service', () => {
         });
 
         it('should return empty object when id does not exist', async () => {
-            const getByIdStub = sinon.stub(UserCommunicationRequests.prototype, 'getUserCommunicationById').resolves(null);
+            const getByIdStub = sinon
+                .stub(UserCommunicationRequests.prototype, 'getUserCommunicationById')
+                .resolves(null);
 
             const result = await userCommunicationManagementService.getFormDataById('invalid', 'adminId');
             expect(result).to.deep.equal({});
@@ -101,7 +111,9 @@ describe('User communication management service', () => {
 
     describe('deleteUserCommunication', () => {
         it('should call deleteUserCommunication and return true', async () => {
-            const deleteStub = sinon.stub(UserCommunicationRequests.prototype, 'deleteUserCommunication').resolves(true);
+            const deleteStub = sinon
+                .stub(UserCommunicationRequests.prototype, 'deleteUserCommunication')
+                .resolves(true);
             const result = await userCommunicationManagementService.deleteUserCommunication('123', 'adminId');
             expect(result).to.be.true;
             expect(deleteStub.calledWith('123', 'adminId')).to.be.true;
@@ -109,7 +121,9 @@ describe('User communication management service', () => {
         });
 
         it('should call deleteUserCommunication and return false', async () => {
-            const deleteStub = sinon.stub(UserCommunicationRequests.prototype, 'deleteUserCommunication').resolves(false);
+            const deleteStub = sinon
+                .stub(UserCommunicationRequests.prototype, 'deleteUserCommunication')
+                .resolves(false);
             const result = await userCommunicationManagementService.deleteUserCommunication('123', 'adminId');
             expect(result).to.be.false;
             expect(deleteStub.calledWith('123', 'adminId')).to.be.true;

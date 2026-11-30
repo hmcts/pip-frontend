@@ -1,0 +1,58 @@
+{% from "../macros/common-components.njk" import goBack, submitButton, backButtonHistory %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+
+{% extends "../template.njk" %}
+{% block pageTitle %}
+    {{ title }}
+{% endblock %}
+{% block beforeContent %}
+    {{ super() }}
+    {{ goBack(cspNonce = cspNonce) }}
+{% endblock %}
+{% block content %}
+    {% if displayError %}
+        {{ govukErrorSummary({
+            titleText: error.title,
+            errorList: [
+                {
+                    text: error.message,
+                    href: "#userRoles"
+                }
+            ]
+        }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <form method="post">
+        {% set roleItems = [] %}
+        {% for roleValue, roleText in roles %}
+             {% set _ = roleItems.push({
+                value: roleValue,
+                text: roleText,
+                checked: userRoles.includes(roleValue)
+            }) %}
+        {% endfor %}
+
+        {{ govukCheckboxes({
+            idPrefix: "userRoles",
+            name: "userRoles",
+            classes: "govuk-checkboxes--small",
+            fieldset: {
+                legend: {
+                    text: rolesLabel,
+                    isPageHeading: false,
+                    classes: "govuk-fieldset__legend--m"
+                }
+            },
+            items: roleItems
+        }) }}
+
+        {{ submitButton(continueButton) }}
+    </form>
+{% endblock %}
+{% block bodyEnd %}
+    {{ super() }}
+    {{ backButtonHistory(cspNonce) }}
+{% endblock %}

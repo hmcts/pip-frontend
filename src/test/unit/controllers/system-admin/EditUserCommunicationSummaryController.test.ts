@@ -42,9 +42,14 @@ describe('Edit user communication summary controller', () => {
             const responseMock = sinon.mock(response);
 
             sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['header1']);
-            sinon.stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary').returns([['data1']]);
+            sinon
+                .stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary')
+                .returns([['data1']]);
 
-            responseMock.expects('render').once().withArgs('system-admin/edit-user-communication-summary', sinon.match.any);
+            responseMock
+                .expects('render')
+                .once()
+                .withArgs('system-admin/edit-user-communication-summary', sinon.match.any);
 
             await editUserCommunicationSummaryController.get(request, response);
             responseMock.verify();
@@ -58,7 +63,9 @@ describe('Edit user communication summary controller', () => {
             request.query = {}; // No ID in query
             const responseMock = sinon.mock(response);
 
-            const updateStub = sinon.stub(UserCommunicationManagementService.prototype, 'updateUserCommunication').resolves(true);
+            const updateStub = sinon
+                .stub(UserCommunicationManagementService.prototype, 'updateUserCommunication')
+                .resolves(true);
             sinon.stub(UserManagementService.prototype, 'auditAction').resolves();
 
             responseMock.expects('redirect').once().withArgs('/edit-user-communication-success');
@@ -70,14 +77,17 @@ describe('Edit user communication summary controller', () => {
         });
 
         it('should render error if update fails', async () => {
-             const formData = { bannerMessage: 'test', userCommunicationId: '123', typeOfCommunication: 'ALL_USERS' };
+            const formData = { bannerMessage: 'test', userCommunicationId: '123', typeOfCommunication: 'ALL_USERS' };
             request.cookies = { formCookie: JSON.stringify(formData) };
             request.query = {};
             const responseMock = sinon.mock(response);
 
             sinon.stub(UserCommunicationManagementService.prototype, 'updateUserCommunication').resolves(false);
 
-            responseMock.expects('render').once().withArgs('system-admin/edit-user-communication-summary', sinon.match.has('displayError', true));
+            responseMock
+                .expects('render')
+                .once()
+                .withArgs('system-admin/edit-user-communication-summary', sinon.match.has('displayError', true));
 
             await editUserCommunicationSummaryController.post(request, response);
             responseMock.verify();
