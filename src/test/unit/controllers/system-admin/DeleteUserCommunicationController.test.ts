@@ -4,12 +4,20 @@ import sinon from 'sinon';
 import DeleteUserCommunicationController from '../../../../main/controllers/system-admin/DeleteUserCommunicationController';
 import { UserCommunicationManagementService } from '../../../../main/service/UserCommunicationManagementService';
 import { UserManagementService } from '../../../../main/service/UserManagementService';
+import { LocationService } from '../../../../main/service/LocationService';
+import { expect } from 'chai';
 
 const deleteUserCommunicationController = new DeleteUserCommunicationController();
 
 const i18n = {
     'delete-user-communication': {
         title: 'Delete Confirmation',
+        cancelButton: 'Cancel',
+        typeOfCommunicationValues: {
+            USER_ROLE: 'User Role',
+        },
+        roles: { ROLE_A: 'Role A' },
+        provenances: { PROV_A: 'Prov A' },
     },
     error: {
         title: 'Error',
@@ -44,14 +52,67 @@ describe('Delete user communication controller', () => {
 
             const formData = { bannerMessage: 'test', typeOfCommunication: 'ALL_USERS' };
             sinon.stub(UserCommunicationManagementService.prototype, 'getFormDataById').resolves(formData);
-            sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['header1']);
-            sinon
+            sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['h1', 'h2', 'h3', 'h4']);
+            const fetchSummaryStub = sinon
                 .stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary')
-                .returns([['data1']]);
+                .returns([['d1', 'd2', 'd3', 'd4']]);
 
-            responseMock.expects('render').once().withArgs('system-admin/delete-user-communication', sinon.match.any);
+            responseMock
+                .expects('render')
+                .once()
+                .withArgs(
+                    'system-admin/delete-user-communication',
+                    sinon.match
+                        .has('header', ['h1', 'h2', 'h3'])
+                        .and(sinon.match.has('userCommunicationData', [['d1', 'd2', 'd3']]))
+                );
 
             await deleteUserCommunicationController.get(request, response);
+            expect(
+                fetchSummaryStub.calledWith(
+                    sinon.match.any,
+                    'en',
+                    i18n['delete-user-communication'].typeOfCommunicationValues,
+                    sinon.match.has('roles', i18n['delete-user-communication'].roles)
+                )
+            ).to.be.true;
+            responseMock.verify();
+        });
+
+        it('should render the delete user communication confirmation page for VENUE', async () => {
+            request.query = { id: '123' };
+            const responseMock = sinon.mock(response);
+
+            const formData = { bannerMessage: 'test', typeOfCommunication: 'VENUE', venues: ['1'] };
+            sinon.stub(UserCommunicationManagementService.prototype, 'getFormDataById').resolves(formData);
+            sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['h1', 'h2', 'h3', 'h4']);
+            const fetchAllLocationsStub = sinon
+                .stub(LocationService.prototype, 'fetchAllLocations')
+                .resolves([{ locationId: 1, name: 'Venue 1' } as any]);
+            const fetchSummaryStub = sinon
+                .stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary')
+                .returns([['d1', 'd2', 'd3', 'd4']]);
+
+            responseMock
+                .expects('render')
+                .once()
+                .withArgs(
+                    'system-admin/delete-user-communication',
+                    sinon.match
+                        .has('header', ['h1', 'h2', 'h3'])
+                        .and(sinon.match.has('userCommunicationData', [['d1', 'd2', 'd3']]))
+                );
+
+            await deleteUserCommunicationController.get(request, response);
+            expect(fetchAllLocationsStub.calledOnce).to.be.true;
+            expect(
+                fetchSummaryStub.calledWith(
+                    sinon.match.any,
+                    'en',
+                    i18n['delete-user-communication'].typeOfCommunicationValues,
+                    sinon.match.has('venues', { '1': 'Venue 1' })
+                )
+            ).to.be.true;
             responseMock.verify();
         });
 
@@ -73,10 +134,10 @@ describe('Delete user communication controller', () => {
 
         beforeEach(() => {
             sinon.stub(UserCommunicationManagementService.prototype, 'getFormDataById').resolves(formData);
-            sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['header1']);
+            sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['h1', 'h2', 'h3', 'h4']);
             sinon
                 .stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary')
-                .returns([['data1']]);
+                .returns([['d1', 'd2', 'd3', 'd4']]);
         });
 
         it('should redirect to success page when "yes" is selected', async () => {
@@ -111,7 +172,12 @@ describe('Delete user communication controller', () => {
             responseMock
                 .expects('render')
                 .once()
-                .withArgs('system-admin/delete-user-communication', sinon.match.has('displayError', true));
+                .withArgs(
+                    'system-admin/delete-user-communication',
+                    sinon.match.has('displayError', true)
+                        .and(sinon.match.has('header', ['h1', 'h2', 'h3']))
+                        .and(sinon.match.has('userCommunicationData', [['d1', 'd2', 'd3']]))
+                );
 
             await deleteUserCommunicationController.post(request, response);
             responseMock.verify();
@@ -124,7 +190,12 @@ describe('Delete user communication controller', () => {
             responseMock
                 .expects('render')
                 .once()
-                .withArgs('system-admin/delete-user-communication', sinon.match.has('displayError', true));
+                .withArgs(
+                    'system-admin/delete-user-communication',
+                    sinon.match.has('displayError', true)
+                        .and(sinon.match.has('header', ['h1', 'h2', 'h3']))
+                        .and(sinon.match.has('userCommunicationData', [['d1', 'd2', 'd3']]))
+                );
 
             await deleteUserCommunicationController.post(request, response);
             responseMock.verify();

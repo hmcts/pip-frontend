@@ -1,5 +1,6 @@
 import { UserCommunication } from 'models/UserCommunication';
 import { UserCommunicationRequests } from '../resources/requests/UserCommunicationRequests';
+import welshJurisdictionLookup from '../resources/welshJurisdictionLookup.json';
 
 const userCommunicationRequest = new UserCommunicationRequests();
 
@@ -16,20 +17,25 @@ export class UserCommunicationManagementService {
         ];
     }
 
-    public async fetchAllUserCommunication(language: string): Promise<Array<any>> {
+    public async fetchAllUserCommunication(
+        language: string,
+        typeOfCommunicationValues: any = {},
+        groupValues: any = {}
+    ): Promise<Array<any>> {
         return this.initialiseUserCommunicationWithLanguage(
             await userCommunicationRequest.getAllUserCommunications(),
-            language
+            language,
+            typeOfCommunicationValues,
+            groupValues
         );
     }
 
     public fetchUserCommunicationFormErrors(formData): any | null {
         const errors = {
             bannerMessageError: !formData?.bannerMessage,
-            bannerMessageWelshError: !formData?.bannerMessageWelsh,
             typeOfCommunicationError: !formData?.typeOfCommunication,
         };
-        return errors.bannerMessageError || errors.bannerMessageWelshError || errors.typeOfCommunicationError
+        return errors.bannerMessageError || errors.typeOfCommunicationError
             ? errors
             : null;
     }
@@ -41,11 +47,22 @@ export class UserCommunicationManagementService {
         );
     }
 
-    public fetchUserCommunicationSummary(formData, language: string): any[] {
+    public fetchUserCommunicationSummary(
+        formData,
+        language: string,
+        typeOfCommunicationValues: any = {},
+        groupValues: any = {}
+    ): any[] {
         const errors = this.fetchUserCommunicationFormErrors(formData);
         if (!errors) {
             const formattedUserCommunication = this.formatUserCommunicationPayload(formData);
             const group = UserCommunicationManagementService.getGroupByAudienceType(formattedUserCommunication);
+            const translatedGroup = UserCommunicationManagementService.translateGroup(
+                formData.typeOfCommunication,
+                group,
+                groupValues,
+                language
+            );
             const editLink = formData.userCommunicationId
                 ? `/edit-user-communication?id=${formData.userCommunicationId}`
                 : '/create-user-communication';
@@ -59,10 +76,12 @@ export class UserCommunicationManagementService {
                                 : formData.bannerMessage,
                     },
                     {
-                        text: formData.typeOfCommunication,
+                        text:
+                            typeOfCommunicationValues[formData.typeOfCommunication] ||
+                            formData.typeOfCommunication,
                     },
                     {
-                        text: group.join(', '),
+                        text: translatedGroup.join(', '),
                     },
                     {
                         html: `<a class="govuk-link" href="${editLink}">Edit</a>`,
@@ -106,21 +125,29 @@ export class UserCommunicationManagementService {
 
     private initialiseUserCommunicationWithLanguage(
         userCommunications: Array<UserCommunication>,
-        language: string
+        language: string,
+        typeOfCommunicationValues: any = {},
+        groupValues: any = {}
     ): any[] {
         const userCommunicationsBasedOnLanguage = [];
         userCommunications.forEach(value => {
             const group = UserCommunicationManagementService.getGroupByAudienceType(value);
+            const translatedGroup = UserCommunicationManagementService.translateGroup(
+                value.audienceType,
+                group,
+                groupValues,
+                language
+            );
 
             const userCommunicationRow = [
                 {
                     text: language === 'cy' && value['welshMessage'] ? value.welshMessage : value.message,
                 },
                 {
-                    text: value.audienceType,
+                    text: typeOfCommunicationValues[value.audienceType] || value.audienceType,
                 },
                 {
-                    text: group.join(', '),
+                    text: translatedGroup.join(', '),
                 },
                 {
                     html: `<a class="govuk-link" href="/edit-user-communication?id=${value.id}">Edit</a>
@@ -132,6 +159,25 @@ export class UserCommunicationManagementService {
         });
 
         return userCommunicationsBasedOnLanguage;
+    }
+
+    private static translateGroup(audienceType: string, group: string[], groupValues: any, language: string) {
+        const translatedGroup = group.map(g => {
+            if (audienceType === 'USER_ROLE') {
+                return groupValues.roles?.[g] || g;
+            }
+            if (audienceType === 'USER_PROVENANCE') {
+                return groupValues.provenances?.[g] || g;
+            }
+            if (audienceType === 'VENUE') {
+                return groupValues.venues?.[g] || g;
+            }
+            if (audienceType === 'JURISDICTION') {
+                return language === 'cy' && welshJurisdictionLookup[g] ? welshJurisdictionLookup[g] : g;
+            }
+            return g;
+        });
+        return translatedGroup.sort((a, b) => a.localeCompare(b, language));
     }
 
     private static getGroupByAudienceType(userCommunication: any) {
@@ -159,7 +205,7 @@ export class UserCommunicationManagementService {
         return {
             id: formData.userCommunicationId,
             message: formData.bannerMessage,
-            welshMessage: formData.bannerMessageWelsh,
+            welshMessage: formData.bannerMessageWelsh ? formData.bannerMessageWelsh : null,
             audienceType: formData.typeOfCommunication,
             userProvenances: formData.userProvenances || [],
             userRoles: formData.userRoles || [],

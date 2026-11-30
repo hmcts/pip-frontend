@@ -24,20 +24,6 @@
 
     <h1 class="govuk-heading-l">{{ heading }}</h1>
 
-    <nav class="govuk-grid-row govuk-!-margin-bottom-4 alphabetical-filter" aria-label="{{ heading }}">
-        {% for key, value in alphabetisedList %}
-            {% if value | length == 0 %}
-                <div class="govuk-grid-column width-column govuk-!-font-size-19">
-                    <a id='{{ key }}-selector' class="govuk-link govuk-link--no-underline">{{ key }}</a>
-                </div>
-            {% else %}
-                <div class="govuk-grid-column width-column govuk-!-font-size-19">
-                    <a id='{{ key }}-selector' href='#{{ key }}' class="govuk-link govuk-link--no-visited-state">{{ key }}<span class="govuk-visually-hidden">: {{ letterText }}</span></a>
-                </div>
-            {% endif %}
-        {% endfor %}
-    </nav>
-
     <form method="post">
         <div id="venues">
             <table class="govuk-table">
