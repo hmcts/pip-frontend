@@ -209,6 +209,43 @@ describe('Delete user communication controller', () => {
             responseMock.verify();
         });
 
+        it('should render confirmation page with error if delete fails for VENUE', async () => {
+            const venueCommunication = { bannerMessage: 'test', typeOfCommunication: 'VENUE', venues: ['1'] };
+            (UserCommunicationManagementService.prototype.getFormDataById as sinon.SinonStub).resolves(venueCommunication);
+
+            request.body = { 'delete-choice': 'yes', userCommunicationId: '123' };
+            const responseMock = sinon.mock(response);
+
+            sinon.stub(UserCommunicationManagementService.prototype, 'deleteUserCommunication').resolves(false);
+            const fetchAllLocationsStub = sinon
+                .stub(LocationService.prototype, 'fetchAllLocations')
+                .resolves([{ locationId: 1, name: 'Venue 1' } as any]);
+
+            responseMock.expects('render').once().withArgs('system-admin/delete-user-communication', sinon.match.any);
+
+            await deleteUserCommunicationController.post(request, response);
+            expect(fetchAllLocationsStub.calledOnce).to.be.true;
+            responseMock.verify();
+        });
+
+        it('should render confirmation page with error if no choice is made for VENUE', async () => {
+            const venueCommunication = { bannerMessage: 'test', typeOfCommunication: 'VENUE', venues: ['1'] };
+            (UserCommunicationManagementService.prototype.getFormDataById as sinon.SinonStub).resolves(venueCommunication);
+
+            request.body = { userCommunicationId: '123' };
+            const responseMock = sinon.mock(response);
+
+            const fetchAllLocationsStub = sinon
+                .stub(LocationService.prototype, 'fetchAllLocations')
+                .resolves([{ locationId: 1, name: 'Venue 1' } as any]);
+
+            responseMock.expects('render').once().withArgs('system-admin/delete-user-communication', sinon.match.any);
+
+            await deleteUserCommunicationController.post(request, response);
+            expect(fetchAllLocationsStub.calledOnce).to.be.true;
+            responseMock.verify();
+        });
+
         it('should render error page if userCommunicationId is missing', async () => {
             request.body = { 'delete-choice': 'yes' };
             const responseMock = sinon.mock(response);

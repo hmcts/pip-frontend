@@ -6,6 +6,47 @@ import sinon from 'sinon';
 const userCommunicationManagementService = new UserCommunicationManagementService();
 
 describe('User communication management service', () => {
+    describe('getTableHeaders', () => {
+        it('should return correct headers', () => {
+            const result = userCommunicationManagementService.getTableHeaders();
+            expect(result).to.have.lengthOf(4);
+            expect(result[0].text).to.equal('Message');
+            expect(result[1].text).to.equal('Type of communication');
+            expect(result[2].text).to.equal('Group');
+            expect(result[3].text).to.equal('Actions');
+        });
+    });
+
+    describe('createUserCommunication', () => {
+        it('should call createUserCommunication and return response', async () => {
+            const createStub = sinon
+                .stub(UserCommunicationRequests.prototype, 'createUserCommunication')
+                .resolves({ id: '123' });
+            const formData = { bannerMessage: 'test', typeOfCommunication: 'ALL_USERS' };
+            const result = await userCommunicationManagementService.createUserCommunication(formData, 'userId');
+            expect(result).to.deep.equal({ id: '123' });
+            expect(createStub.calledOnce).to.be.true;
+            createStub.restore();
+        });
+    });
+
+    describe('updateUserCommunication', () => {
+        it('should call updateUserCommunication and return response', async () => {
+            const updateStub = sinon
+                .stub(UserCommunicationRequests.prototype, 'updateUserCommunication')
+                .resolves({ id: '123' });
+            const formData = { bannerMessage: 'test', typeOfCommunication: 'ALL_USERS' };
+            const result = await userCommunicationManagementService.updateUserCommunication(
+                formData,
+                '123',
+                'userId'
+            );
+            expect(result).to.deep.equal({ id: '123' });
+            expect(updateStub.calledOnce).to.be.true;
+            updateStub.restore();
+        });
+    });
+
     describe('formatUserCommunicationPayload', () => {
         it('should format payload correctly and preserve audience data', () => {
             const formData = {
@@ -213,6 +254,42 @@ describe('User communication management service', () => {
             };
             const result = userCommunicationManagementService.fetchUserCommunicationSummary(formDataJurisdiction, 'cy');
             expect(result[0][2].text).to.equal('Sifil, Teulu');
+        });
+
+        it('should return human friendly provenance values when mapping is provided', () => {
+            const formDataProvenance = {
+                bannerMessage: 'message',
+                typeOfCommunication: 'USER_PROVENANCE',
+                userProvenances: ['CFT', 'CRIME'],
+            };
+            const groupValues = {
+                provenances: {
+                    CFT: 'Civil',
+                    CRIME: 'Crime',
+                },
+            };
+            const result = userCommunicationManagementService.fetchUserCommunicationSummary(
+                formDataProvenance,
+                'en',
+                {},
+                groupValues
+            );
+            expect(result[0][2].text).to.equal('Civil, Crime');
+        });
+
+        it('should return raw values when no mapping is provided for roles and provenances', () => {
+            const formData = {
+                bannerMessage: 'message',
+                typeOfCommunication: 'USER_ROLE',
+                userRoles: ['UNKNOWN_ROLE'],
+            };
+            const result = userCommunicationManagementService.fetchUserCommunicationSummary(formData, 'en');
+            expect(result[0][2].text).to.equal('UNKNOWN_ROLE');
+        });
+
+        it('should return empty array row when form errors exist', () => {
+            const result = userCommunicationManagementService.fetchUserCommunicationSummary({}, 'en');
+            expect(result).to.deep.equal([[]]);
         });
 
         it('should return sorted group values for roles', () => {

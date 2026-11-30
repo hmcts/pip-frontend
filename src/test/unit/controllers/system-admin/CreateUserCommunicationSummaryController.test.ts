@@ -149,5 +149,37 @@ describe('Create user communication summary controller', () => {
             ).to.be.true;
             responseMock.verify();
         });
+
+        it('should render error if creation fails for VENUE', async () => {
+            const formData = { bannerMessage: 'test', typeOfCommunication: 'VENUE', venues: ['1'] };
+            request.cookies = { formCookie: JSON.stringify(formData) };
+            const responseMock = sinon.mock(response);
+
+            sinon.stub(UserCommunicationManagementService.prototype, 'createUserCommunication').resolves(false);
+            sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['header1']);
+            const fetchAllLocationsStub = sinon
+                .stub(LocationService.prototype, 'fetchAllLocations')
+                .resolves([{ locationId: 1, name: 'Venue 1' } as any]);
+            const fetchSummaryStub = sinon
+                .stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary')
+                .returns([['data1']]);
+
+            responseMock
+                .expects('render')
+                .once()
+                .withArgs('system-admin/create-user-communication-summary', sinon.match.has('displayError', true));
+
+            await createUserCommunicationSummaryController.post(request, response);
+            expect(fetchAllLocationsStub.calledOnce).to.be.true;
+            expect(
+                fetchSummaryStub.calledWith(
+                    sinon.match.any,
+                    'en',
+                    i18n['create-user-communication-summary'].typeOfCommunicationValues,
+                    sinon.match.has('venues', { '1': 'Venue 1' })
+                )
+            ).to.be.true;
+            responseMock.verify();
+        });
     });
 });

@@ -156,5 +156,52 @@ describe('Edit user communication summary controller', () => {
             ).to.be.true;
             responseMock.verify();
         });
+
+        it('should render error if update fails for VENUE', async () => {
+            const formData = {
+                bannerMessage: 'test',
+                userCommunicationId: '123',
+                typeOfCommunication: 'VENUE',
+                venues: ['1'],
+            };
+            request.cookies = { formCookie: JSON.stringify(formData) };
+            const responseMock = sinon.mock(response);
+
+            sinon.stub(UserCommunicationManagementService.prototype, 'updateUserCommunication').resolves(false);
+            sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['header1']);
+            const fetchAllLocationsStub = sinon
+                .stub(LocationService.prototype, 'fetchAllLocations')
+                .resolves([{ locationId: 1, name: 'Venue 1' } as any]);
+            const fetchSummaryStub = sinon
+                .stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary')
+                .returns([['data1']]);
+
+            responseMock
+                .expects('render')
+                .once()
+                .withArgs('system-admin/edit-user-communication-summary', sinon.match.has('displayError', true));
+
+            await editUserCommunicationSummaryController.post(request, response);
+            expect(fetchAllLocationsStub.calledOnce).to.be.true;
+            expect(
+                fetchSummaryStub.calledWith(
+                    sinon.match.any,
+                    'en',
+                    i18n['edit-user-communication-summary'].typeOfCommunicationValues,
+                    sinon.match.has('venues', { '1': 'Venue 1' })
+                )
+            ).to.be.true;
+            responseMock.verify();
+        });
+
+        it('should render error page if no ID in formData', async () => {
+            request.cookies = { formCookie: JSON.stringify({ bannerMessage: 'test' }) };
+            const responseMock = sinon.mock(response);
+
+            responseMock.expects('render').once().withArgs('error', sinon.match.any);
+
+            await editUserCommunicationSummaryController.post(request, response);
+            responseMock.verify();
+        });
     });
 });
