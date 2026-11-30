@@ -35,9 +35,7 @@ export class UserCommunicationManagementService {
             bannerMessageError: !formData?.bannerMessage,
             typeOfCommunicationError: !formData?.typeOfCommunication,
         };
-        return errors.bannerMessageError || errors.typeOfCommunicationError
-            ? errors
-            : null;
+        return errors.bannerMessageError || errors.typeOfCommunicationError ? errors : null;
     }
 
     public async createUserCommunication(formData, userId): Promise<any> {
@@ -76,9 +74,7 @@ export class UserCommunicationManagementService {
                                 : formData.bannerMessage,
                     },
                     {
-                        text:
-                            typeOfCommunicationValues[formData.typeOfCommunication] ||
-                            formData.typeOfCommunication,
+                        text: typeOfCommunicationValues[formData.typeOfCommunication] || formData.typeOfCommunication,
                     },
                     {
                         text: translatedGroup.join(', '),

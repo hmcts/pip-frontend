@@ -23,7 +23,10 @@ describe('Create user communication success controller', () => {
         const responseMock = sinon.mock(response);
 
         responseMock.expects('clearCookie').once().withArgs('formCookie');
-        responseMock.expects('render').once().withArgs('system-admin/create-user-communication-success', i18n['create-user-communication-success']);
+        responseMock
+            .expects('render')
+            .once()
+            .withArgs('system-admin/create-user-communication-success', i18n['create-user-communication-success']);
 
         await createUserCommunicationSuccessController.get(request, response);
         responseMock.verify();

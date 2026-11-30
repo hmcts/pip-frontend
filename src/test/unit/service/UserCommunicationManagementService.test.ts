@@ -201,10 +201,7 @@ describe('User communication management service', () => {
                 typeOfCommunication: 'JURISDICTION',
                 subJurisdictions: ['Family', 'Civil'],
             };
-            const result = userCommunicationManagementService.fetchUserCommunicationSummary(
-                formDataJurisdiction,
-                'en'
-            );
+            const result = userCommunicationManagementService.fetchUserCommunicationSummary(formDataJurisdiction, 'en');
             expect(result[0][2].text).to.equal('Civil, Family');
         });
 
@@ -214,10 +211,7 @@ describe('User communication management service', () => {
                 typeOfCommunication: 'JURISDICTION',
                 subJurisdictions: ['Family', 'Civil'],
             };
-            const result = userCommunicationManagementService.fetchUserCommunicationSummary(
-                formDataJurisdiction,
-                'cy'
-            );
+            const result = userCommunicationManagementService.fetchUserCommunicationSummary(formDataJurisdiction, 'cy');
             expect(result[0][2].text).to.equal('Sifil, Teulu');
         });
 

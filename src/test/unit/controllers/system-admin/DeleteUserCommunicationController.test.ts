@@ -52,7 +52,9 @@ describe('Delete user communication controller', () => {
 
             const formData = { bannerMessage: 'test', typeOfCommunication: 'ALL_USERS' };
             sinon.stub(UserCommunicationManagementService.prototype, 'getFormDataById').resolves(formData);
-            sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['h1', 'h2', 'h3', 'h4']);
+            sinon
+                .stub(UserCommunicationManagementService.prototype, 'getTableHeaders')
+                .returns(['h1', 'h2', 'h3', 'h4']);
             const fetchSummaryStub = sinon
                 .stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary')
                 .returns([['d1', 'd2', 'd3', 'd4']]);
@@ -85,7 +87,9 @@ describe('Delete user communication controller', () => {
 
             const formData = { bannerMessage: 'test', typeOfCommunication: 'VENUE', venues: ['1'] };
             sinon.stub(UserCommunicationManagementService.prototype, 'getFormDataById').resolves(formData);
-            sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['h1', 'h2', 'h3', 'h4']);
+            sinon
+                .stub(UserCommunicationManagementService.prototype, 'getTableHeaders')
+                .returns(['h1', 'h2', 'h3', 'h4']);
             const fetchAllLocationsStub = sinon
                 .stub(LocationService.prototype, 'fetchAllLocations')
                 .resolves([{ locationId: 1, name: 'Venue 1' } as any]);
@@ -134,7 +138,9 @@ describe('Delete user communication controller', () => {
 
         beforeEach(() => {
             sinon.stub(UserCommunicationManagementService.prototype, 'getFormDataById').resolves(formData);
-            sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['h1', 'h2', 'h3', 'h4']);
+            sinon
+                .stub(UserCommunicationManagementService.prototype, 'getTableHeaders')
+                .returns(['h1', 'h2', 'h3', 'h4']);
             sinon
                 .stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary')
                 .returns([['d1', 'd2', 'd3', 'd4']]);
@@ -174,7 +180,8 @@ describe('Delete user communication controller', () => {
                 .once()
                 .withArgs(
                     'system-admin/delete-user-communication',
-                    sinon.match.has('displayError', true)
+                    sinon.match
+                        .has('displayError', true)
                         .and(sinon.match.has('header', ['h1', 'h2', 'h3']))
                         .and(sinon.match.has('userCommunicationData', [['d1', 'd2', 'd3']]))
                 );
@@ -192,7 +199,8 @@ describe('Delete user communication controller', () => {
                 .once()
                 .withArgs(
                     'system-admin/delete-user-communication',
-                    sinon.match.has('displayError', true)
+                    sinon.match
+                        .has('displayError', true)
                         .and(sinon.match.has('header', ['h1', 'h2', 'h3']))
                         .and(sinon.match.has('userCommunicationData', [['d1', 'd2', 'd3']]))
                 );
