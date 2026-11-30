@@ -1205,6 +1205,30 @@ export default function (app: Application): void {
     app.post('/create-user-communication', isPermittedSystemAdmin, (req, res) =>
         app.locals.container.cradle.createUserCommunicationController.post(req, res)
     );
+    app.get('/create-user-communication-jurisdiction', isPermittedSystemAdmin, (req, res) =>
+        app.locals.container.cradle.createUserCommunicationJurisdictionController.get(req, res)
+    );
+    app.post('/create-user-communication-jurisdiction', isPermittedSystemAdmin, (req, res) =>
+        app.locals.container.cradle.createUserCommunicationJurisdictionController.post(req, res)
+    );
+    app.get('/create-user-communication-role', isPermittedSystemAdmin, (req, res) =>
+        app.locals.container.cradle.createUserCommunicationRoleController.get(req, res)
+    );
+    app.post('/create-user-communication-role', isPermittedSystemAdmin, (req, res) =>
+        app.locals.container.cradle.createUserCommunicationRoleController.post(req, res)
+    );
+    app.get('/create-user-communication-provenance', isPermittedSystemAdmin, (req, res) =>
+        app.locals.container.cradle.createUserCommunicationProvenanceController.get(req, res)
+    );
+    app.post('/create-user-communication-provenance', isPermittedSystemAdmin, (req, res) =>
+        app.locals.container.cradle.createUserCommunicationProvenanceController.post(req, res)
+    );
+    app.get('/create-user-communication-venue', isPermittedSystemAdmin, (req, res) =>
+        app.locals.container.cradle.createUserCommunicationVenueController.get(req, res)
+    );
+    app.post('/create-user-communication-venue', isPermittedSystemAdmin, (req, res) =>
+        app.locals.container.cradle.createUserCommunicationVenueController.post(req, res)
+    );
     app.get('/create-user-communication-summary', isPermittedSystemAdmin, (req, res) =>
         app.locals.container.cradle.createUserCommunicationSummaryController.get(req, res)
     );
@@ -1219,6 +1243,30 @@ export default function (app: Application): void {
     );
     app.post('/edit-user-communication', isPermittedSystemAdmin, (req, res) =>
         app.locals.container.cradle.editUserCommunicationController.post(req, res)
+    );
+    app.get('/edit-user-communication-jurisdiction', isPermittedSystemAdmin, (req, res) =>
+        app.locals.container.cradle.editUserCommunicationJurisdictionController.get(req, res)
+    );
+    app.post('/edit-user-communication-jurisdiction', isPermittedSystemAdmin, (req, res) =>
+        app.locals.container.cradle.editUserCommunicationJurisdictionController.post(req, res)
+    );
+    app.get('/edit-user-communication-role', isPermittedSystemAdmin, (req, res) =>
+        app.locals.container.cradle.editUserCommunicationRoleController.get(req, res)
+    );
+    app.post('/edit-user-communication-role', isPermittedSystemAdmin, (req, res) =>
+        app.locals.container.cradle.editUserCommunicationRoleController.post(req, res)
+    );
+    app.get('/edit-user-communication-provenance', isPermittedSystemAdmin, (req, res) =>
+        app.locals.container.cradle.editUserCommunicationProvenanceController.get(req, res)
+    );
+    app.post('/edit-user-communication-provenance', isPermittedSystemAdmin, (req, res) =>
+        app.locals.container.cradle.editUserCommunicationProvenanceController.post(req, res)
+    );
+    app.get('/edit-user-communication-venue', isPermittedSystemAdmin, (req, res) =>
+        app.locals.container.cradle.editUserCommunicationVenueController.get(req, res)
+    );
+    app.post('/edit-user-communication-venue', isPermittedSystemAdmin, (req, res) =>
+        app.locals.container.cradle.editUserCommunicationVenueController.post(req, res)
     );
     app.get('/edit-user-communication-summary', isPermittedSystemAdmin, (req, res) =>
         app.locals.container.cradle.editUserCommunicationSummaryController.get(req, res)

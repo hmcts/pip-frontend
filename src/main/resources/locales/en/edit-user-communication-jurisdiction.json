@@ -1,0 +1,14 @@
+{
+    "title": "Edit user communication - Selected Jurisdiction - Court and Tribunal Hearings - GOV.UK",
+    "heading": "Selected Jurisdiction",
+    "jurisdictionLabel": "Jurisdiction",
+    "civilLabel": "Type of civil court",
+    "familyLabel": "Type of family court",
+    "crimeLabel": "Type of criminal court",
+    "tribunalLabel": "Type of tribunal",
+    "continueButton": "Continue",
+    "error": {
+        "title": "There is a problem",
+        "message": "Select at least one jurisdiction or sub-jurisdiction"
+    }
+}

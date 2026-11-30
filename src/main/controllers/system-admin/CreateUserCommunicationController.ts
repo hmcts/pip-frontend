@@ -28,7 +28,17 @@ export default class CreateUserCommunicationController {
             });
         } else {
             res.cookie('formCookie', JSON.stringify(formData), { secure: true });
-            res.redirect('/create-user-communication-summary');
+            if (formData.typeOfCommunication === 'JURISDICTION') {
+                res.redirect('/create-user-communication-jurisdiction');
+            } else if (formData.typeOfCommunication === 'USER_ROLE') {
+                res.redirect('/create-user-communication-role');
+            } else if (formData.typeOfCommunication === 'USER_PROVENANCE') {
+                res.redirect('/create-user-communication-provenance');
+            } else if (formData.typeOfCommunication === 'VENUE') {
+                res.redirect('/create-user-communication-venue');
+            } else {
+                res.redirect('/create-user-communication-summary');
+            }
         }
     }
 }

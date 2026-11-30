@@ -31,7 +31,10 @@ describe('Delete user communication success controller', () => {
     it('should render the delete user communication success page', async () => {
         const responseMock = sinon.mock(response);
 
-        responseMock.expects('render').once().withArgs('system-admin/delete-user-communication-success', i18n['delete-user-communication-success']);
+        responseMock
+            .expects('render')
+            .once()
+            .withArgs('system-admin/delete-user-communication-success', i18n['delete-user-communication-success']);
 
         await deleteUserCommunicationSuccessController.get(request, response);
         responseMock.verify();

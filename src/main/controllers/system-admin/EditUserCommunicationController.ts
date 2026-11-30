@@ -18,7 +18,10 @@ export default class EditUserCommunicationController {
             if (cookieFormData.userCommunicationId === userCommunicationId) {
                 formData = cookieFormData;
             } else {
-                formData = await userCommunicationManagementService.getFormDataById(userCommunicationId, req.user['userId']);
+                formData = await userCommunicationManagementService.getFormDataById(
+                    userCommunicationId,
+                    req.user['userId']
+                );
             }
 
             res.render('system-admin/edit-user-communication', {
@@ -35,14 +38,28 @@ export default class EditUserCommunicationController {
         const formData = req.body;
 
         if (userCommunicationId) {
-            const existingData = await userCommunicationManagementService.getFormDataById(userCommunicationId, req.user['userId']);
+            const existingData = await userCommunicationManagementService.getFormDataById(
+                userCommunicationId,
+                req.user['userId']
+            );
             const formCookie = {
                 ...existingData,
                 ...formData,
                 userCommunicationId,
             };
             res.cookie('formCookie', JSON.stringify(formCookie), { secure: true, httpOnly: true });
-            res.redirect('/edit-user-communication-summary');
+
+            if (formData.typeOfCommunication === 'JURISDICTION') {
+                res.redirect('/edit-user-communication-jurisdiction');
+            } else if (formData.typeOfCommunication === 'USER_ROLE') {
+                res.redirect('/edit-user-communication-role');
+            } else if (formData.typeOfCommunication === 'USER_PROVENANCE') {
+                res.redirect('/edit-user-communication-provenance');
+            } else if (formData.typeOfCommunication === 'VENUE') {
+                res.redirect('/edit-user-communication-venue');
+            } else {
+                res.redirect('/edit-user-communication-summary');
+            }
         } else {
             res.render('error', req.i18n.getDataByLanguage(req.lng).error);
         }

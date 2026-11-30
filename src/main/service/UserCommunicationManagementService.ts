@@ -74,7 +74,10 @@ export class UserCommunicationManagementService {
     }
 
     public async getFormDataById(userCommunicationId: string, requester: string): Promise<any> {
-        const userCommunication = await userCommunicationRequest.getUserCommunicationById(userCommunicationId, requester);
+        const userCommunication = await userCommunicationRequest.getUserCommunicationById(
+            userCommunicationId,
+            requester
+        );
         return userCommunication
             ? {
                   userCommunicationId: userCommunication.id,

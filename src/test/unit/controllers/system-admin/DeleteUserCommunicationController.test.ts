@@ -45,7 +45,9 @@ describe('Delete user communication controller', () => {
             const formData = { bannerMessage: 'test', typeOfCommunication: 'ALL_USERS' };
             sinon.stub(UserCommunicationManagementService.prototype, 'getFormDataById').resolves(formData);
             sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['header1']);
-            sinon.stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary').returns([['data1']]);
+            sinon
+                .stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary')
+                .returns([['data1']]);
 
             responseMock.expects('render').once().withArgs('system-admin/delete-user-communication', sinon.match.any);
 
@@ -72,7 +74,9 @@ describe('Delete user communication controller', () => {
         beforeEach(() => {
             sinon.stub(UserCommunicationManagementService.prototype, 'getFormDataById').resolves(formData);
             sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['header1']);
-            sinon.stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary').returns([['data1']]);
+            sinon
+                .stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary')
+                .returns([['data1']]);
         });
 
         it('should redirect to success page when "yes" is selected', async () => {
@@ -104,7 +108,10 @@ describe('Delete user communication controller', () => {
 
             sinon.stub(UserCommunicationManagementService.prototype, 'deleteUserCommunication').resolves(false);
 
-            responseMock.expects('render').once().withArgs('system-admin/delete-user-communication', sinon.match.has('displayError', true));
+            responseMock
+                .expects('render')
+                .once()
+                .withArgs('system-admin/delete-user-communication', sinon.match.has('displayError', true));
 
             await deleteUserCommunicationController.post(request, response);
             responseMock.verify();
@@ -114,7 +121,10 @@ describe('Delete user communication controller', () => {
             request.body = { userCommunicationId: '123' };
             const responseMock = sinon.mock(response);
 
-            responseMock.expects('render').once().withArgs('system-admin/delete-user-communication', sinon.match.has('displayError', true));
+            responseMock
+                .expects('render')
+                .once()
+                .withArgs('system-admin/delete-user-communication', sinon.match.has('displayError', true));
 
             await deleteUserCommunicationController.post(request, response);
             responseMock.verify();
