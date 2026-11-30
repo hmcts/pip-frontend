@@ -211,7 +211,9 @@ describe('Delete user communication controller', () => {
 
         it('should render confirmation page with error if delete fails for VENUE', async () => {
             const venueCommunication = { bannerMessage: 'test', typeOfCommunication: 'VENUE', venues: ['1'] };
-            (UserCommunicationManagementService.prototype.getFormDataById as sinon.SinonStub).resolves(venueCommunication);
+            (UserCommunicationManagementService.prototype.getFormDataById as sinon.SinonStub).resolves(
+                venueCommunication
+            );
 
             request.body = { 'delete-choice': 'yes', userCommunicationId: '123' };
             const responseMock = sinon.mock(response);
@@ -230,7 +232,9 @@ describe('Delete user communication controller', () => {
 
         it('should render confirmation page with error if no choice is made for VENUE', async () => {
             const venueCommunication = { bannerMessage: 'test', typeOfCommunication: 'VENUE', venues: ['1'] };
-            (UserCommunicationManagementService.prototype.getFormDataById as sinon.SinonStub).resolves(venueCommunication);
+            (UserCommunicationManagementService.prototype.getFormDataById as sinon.SinonStub).resolves(
+                venueCommunication
+            );
 
             request.body = { userCommunicationId: '123' };
             const responseMock = sinon.mock(response);
