@@ -6,6 +6,5 @@
     "error": {
         "title": "There is a problem",
         "message": "Select at least one venue"
-    },
-    "letterText": "Courts and tribunals beginning with this letter"
+    }
 }

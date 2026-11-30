@@ -12,7 +12,7 @@ export default class EditUserCommunicationJurisdictionController {
 
         res.render('system-admin/edit-user-communication-jurisdiction', {
             ...cloneDeep(req.i18n.getDataByLanguage(req.lng)['edit-user-communication-jurisdiction']),
-            jurisdictionLookup,
+            jurisdictionLookup: this.sortJurisdictionLookup(req.lng),
             welshJurisdictionLookup,
             subJurisdictions,
         });
@@ -47,15 +47,37 @@ export default class EditUserCommunicationJurisdictionController {
         if (subJurisdictions.length === 0) {
             res.render('system-admin/edit-user-communication-jurisdiction', {
                 ...cloneDeep(req.i18n.getDataByLanguage(req.lng)['edit-user-communication-jurisdiction']),
-                jurisdictionLookup,
+                jurisdictionLookup: this.sortJurisdictionLookup(req.lng),
                 welshJurisdictionLookup,
                 subJurisdictions: [],
                 displayError: true,
             });
         } else {
-            formData.subJurisdictions = subJurisdictions;
+            formData.subJurisdictions = subJurisdictions.sort((a, b) => {
+                const labelA = req.lng === 'cy' && welshJurisdictionLookup[a] ? welshJurisdictionLookup[a] : a;
+                const labelB = req.lng === 'cy' && welshJurisdictionLookup[b] ? welshJurisdictionLookup[b] : b;
+                return labelA.localeCompare(labelB, req.lng);
+            });
             res.cookie('formCookie', JSON.stringify(formData), { secure: true, httpOnly: true });
             res.redirect('/edit-user-communication-summary');
         }
+    }
+
+    private sortJurisdictionLookup(language: string): object {
+        const sortedLookup = {};
+        const keys = Object.keys(jurisdictionLookup).sort((a, b) => {
+            const labelA = language === 'cy' && welshJurisdictionLookup[a] ? welshJurisdictionLookup[a] : a;
+            const labelB = language === 'cy' && welshJurisdictionLookup[b] ? welshJurisdictionLookup[b] : b;
+            return labelA.localeCompare(labelB, language);
+        });
+
+        keys.forEach(key => {
+            sortedLookup[key] = cloneDeep(jurisdictionLookup[key]).sort((a, b) => {
+                const labelA = language === 'cy' && welshJurisdictionLookup[a] ? welshJurisdictionLookup[a] : a;
+                const labelB = language === 'cy' && welshJurisdictionLookup[b] ? welshJurisdictionLookup[b] : b;
+                return labelA.localeCompare(labelB, language);
+            });
+        });
+        return sortedLookup;
     }
 }

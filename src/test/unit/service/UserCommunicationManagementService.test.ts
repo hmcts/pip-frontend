@@ -51,6 +51,33 @@ describe('User communication management service', () => {
         });
     });
 
+    describe('fetchUserCommunicationFormErrors', () => {
+        it('should return null when all required fields are present', () => {
+            const formData = {
+                bannerMessage: 'test',
+                typeOfCommunication: 'ALL_USERS',
+            };
+            const result = userCommunicationManagementService.fetchUserCommunicationFormErrors(formData);
+            expect(result).to.be.null;
+        });
+
+        it('should return null when optional welsh message is missing', () => {
+            const formData = {
+                bannerMessage: 'test',
+                typeOfCommunication: 'ALL_USERS',
+            };
+            const result = userCommunicationManagementService.fetchUserCommunicationFormErrors(formData);
+            expect(result).to.be.null;
+        });
+
+        it('should return errors when required fields are missing', () => {
+            const formData = {};
+            const result = userCommunicationManagementService.fetchUserCommunicationFormErrors(formData);
+            expect(result.bannerMessageError).to.be.true;
+            expect(result.typeOfCommunicationError).to.be.true;
+        });
+    });
+
     describe('getFormDataById', () => {
         it('should return formatted form data when id exists', async () => {
             const userCommunication = {
@@ -94,6 +121,10 @@ describe('User communication management service', () => {
             typeOfCommunication: 'ALL_USERS',
         };
 
+        const typeOfCommunicationValues = {
+            ALL_USERS: 'All users',
+        };
+
         it('should return create edit link when no ID in formData', () => {
             const result = userCommunicationManagementService.fetchUserCommunicationSummary(formData, 'en');
             expect(result[0][3].html).to.contain('/create-user-communication');
@@ -106,6 +137,140 @@ describe('User communication management service', () => {
             };
             const result = userCommunicationManagementService.fetchUserCommunicationSummary(formDataWithId, 'en');
             expect(result[0][3].html).to.contain('/edit-user-communication?id=123');
+        });
+
+        it('should return human friendly type of communication when mapping is provided', () => {
+            const result = userCommunicationManagementService.fetchUserCommunicationSummary(
+                formData,
+                'en',
+                typeOfCommunicationValues
+            );
+            expect(result[0][1].text).to.equal('All users');
+        });
+
+        it('should return raw type of communication when no mapping is provided', () => {
+            const result = userCommunicationManagementService.fetchUserCommunicationSummary(formData, 'en');
+            expect(result[0][1].text).to.equal('ALL_USERS');
+        });
+
+        it('should return human friendly group values when mappings are provided', () => {
+            const formDataRole = {
+                bannerMessage: 'message',
+                typeOfCommunication: 'USER_ROLE',
+                userRoles: ['ROLE_A', 'ROLE_B'],
+            };
+            const groupValues = {
+                roles: {
+                    ROLE_A: 'Role A',
+                    ROLE_B: 'Role B',
+                },
+            };
+            const result = userCommunicationManagementService.fetchUserCommunicationSummary(
+                formDataRole,
+                'en',
+                {},
+                groupValues
+            );
+            expect(result[0][2].text).to.equal('Role A, Role B');
+        });
+
+        it('should return human friendly venue names when mapping is provided', () => {
+            const formDataVenue = {
+                bannerMessage: 'message',
+                typeOfCommunication: 'VENUE',
+                venues: ['1', '2'],
+            };
+            const groupValues = {
+                venues: {
+                    '1': 'Venue 1',
+                    '2': 'Venue 2',
+                },
+            };
+            const result = userCommunicationManagementService.fetchUserCommunicationSummary(
+                formDataVenue,
+                'en',
+                {},
+                groupValues
+            );
+            expect(result[0][2].text).to.equal('Venue 1, Venue 2');
+        });
+
+        it('should return human friendly and sorted jurisdiction names', () => {
+            const formDataJurisdiction = {
+                bannerMessage: 'message',
+                typeOfCommunication: 'JURISDICTION',
+                subJurisdictions: ['Family', 'Civil'],
+            };
+            const result = userCommunicationManagementService.fetchUserCommunicationSummary(
+                formDataJurisdiction,
+                'en'
+            );
+            expect(result[0][2].text).to.equal('Civil, Family');
+        });
+
+        it('should return human friendly and sorted jurisdiction names in Welsh', () => {
+            const formDataJurisdiction = {
+                bannerMessage: 'message',
+                typeOfCommunication: 'JURISDICTION',
+                subJurisdictions: ['Family', 'Civil'],
+            };
+            const result = userCommunicationManagementService.fetchUserCommunicationSummary(
+                formDataJurisdiction,
+                'cy'
+            );
+            expect(result[0][2].text).to.equal('Sifil, Teulu');
+        });
+
+        it('should return sorted group values for roles', () => {
+            const formDataRole = {
+                bannerMessage: 'message',
+                typeOfCommunication: 'USER_ROLE',
+                userRoles: ['VERIFIED', 'SYSTEM_ADMIN'],
+            };
+            const groupValues = {
+                roles: {
+                    SYSTEM_ADMIN: 'System Admin',
+                    VERIFIED: 'Verified',
+                },
+            };
+            const result = userCommunicationManagementService.fetchUserCommunicationSummary(
+                formDataRole,
+                'en',
+                {},
+                groupValues
+            );
+            expect(result[0][2].text).to.equal('System Admin, Verified');
+        });
+    });
+
+    describe('fetchAllUserCommunication', () => {
+        const userCommunications = [
+            {
+                id: '123',
+                message: 'message',
+                welshMessage: 'welshMessage',
+                audienceType: 'USER_ROLE',
+                userRoles: ['ROLE_A'],
+                userProvenances: [],
+                venues: [],
+                subJurisdictions: [],
+            },
+        ];
+
+        it('should return human friendly values for all user communications', async () => {
+            sinon.stub(UserCommunicationRequests.prototype, 'getAllUserCommunications').resolves(userCommunications);
+            const typeOfCommunicationValues = { USER_ROLE: 'User Role' };
+            const groupValues = { roles: { ROLE_A: 'Role A' } };
+
+            const result = await userCommunicationManagementService.fetchAllUserCommunication(
+                'en',
+                typeOfCommunicationValues,
+                groupValues
+            );
+
+            expect(result[0][1].text).to.equal('User Role');
+            expect(result[0][2].text).to.equal('Role A');
+            sinon.restore();
         });
     });
 

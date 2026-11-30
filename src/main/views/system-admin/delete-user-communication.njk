@@ -1,4 +1,5 @@
 {% from "../macros/common-components.njk" import goBack, submitButton, backButtonHistory %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
 {% from "govuk/components/table/macro.njk" import govukTable %}
@@ -31,16 +32,8 @@
             rows: userCommunicationData
         }) }}
         {{ govukRadios({
-            classes: "govuk-radios--inline",
             idPrefix: "delete-choice",
             name: "delete-choice",
-            fieldset: {
-                legend: {
-                    text: question,
-                    isPageHeading: false,
-                    classes: "govuk-fieldset__legend--m"
-                }
-            },
             items: [
                 {
                     value: "yes",
@@ -53,8 +46,17 @@
             ]
         }) }}
         <div class="govuk-button-group">
-            {{ submitButton(deleteButton) }}
-            <a class="govuk-link" href="/user-communication-management">{{ cancelButton }}</a>
+            {{ govukButton({
+                text: deleteButton,
+                classes: "govuk-button--warning",
+                id: "delete-button"
+            }) }}
+            {{ govukButton({
+                text: cancelButton,
+                classes: "govuk-button--secondary",
+                href: "/user-communication-management",
+                id: "cancel-delete-communication"
+            }) }}
         </div>
     </form>
 {% endblock %}

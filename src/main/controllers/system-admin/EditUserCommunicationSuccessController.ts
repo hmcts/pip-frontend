@@ -7,6 +7,7 @@ import { cloneDeep } from 'lodash';
  */
 export default class EditUserCommunicationSuccessController {
     public async get(req: PipRequest, res: Response): Promise<void> {
+        res.clearCookie('formCookie');
         res.render('system-admin/edit-user-communication-success', {
             ...cloneDeep(req.i18n.getDataByLanguage(req.lng)['edit-user-communication-success']),
         });

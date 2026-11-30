@@ -1,7 +1,8 @@
 {% from "../macros/common-components.njk" import goBack, submitButton, backButtonHistory %}
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
-{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
 
 {% extends "../template.njk" %}
 {% block pageTitle %}
@@ -29,33 +30,51 @@
     {% set bannerMessageErrorMessage = {text: bannerMessageError} if formErrors.bannerMessageError else '' %}
     {% set bannerMessageWelshErrorMessage = {text: bannerMessageWelshError} if formErrors.bannerMessageWelshError else '' %}
     {% set typeOfCommunicationErrorMessage = {text: typeOfCommunicationError} if formErrors.typeOfCommunicationError else '' %}
-    {% set bannerMessageInput = govukInput({
+    {% set bannerMessageInput = govukTextarea({
         classes: 'govuk-!-width-two-thirds',
         id: "bannerMessage",
         name: "bannerMessage",
         value: formData.bannerMessage,
         label: {
-            text: bannerMessageLabel
+            text: bannerMessageLabel,
+            classes: "govuk-label--s"
+        },
+        hint: {
+            text: maxWordCountLabel,
+            classes: "govuk-!-font-size-16"
+        },
+        attributes: {
+            maxlength: 500
         },
         errorMessage: bannerMessageErrorMessage
     }) %}
-    {% set bannerMessageWelshInput = govukInput({
+    {% set bannerMessageWelshInput = govukTextarea({
         classes: 'govuk-!-width-two-thirds',
         id: "bannerMessageWelsh",
         name: "bannerMessageWelsh",
         value: formData.bannerMessageWelsh,
         label: {
-            text: bannerMessageWelshLabel
+            text: bannerMessageWelshLabel,
+            classes: "govuk-label--s"
+        },
+        hint: {
+            text: maxWordCountLabel,
+            classes: "govuk-!-font-size-16"
+        },
+        attributes: {
+            maxlength: 500
         },
         errorMessage: bannerMessageWelshErrorMessage
     }) %}
     {% set typeOfCommunicationInput = govukRadios({
         idPrefix: "typeOfCommunication",
         name: "typeOfCommunication",
+        classes: "govuk-radios--small",
         value: formData.typeOfCommunication,
         fieldset: {
             legend: {
-                text: typeOfCommunicationLabel
+                text: typeOfCommunicationLabel,
+                classes: "govuk-fieldset__legend--s"
             }
         },
         items: [
@@ -89,8 +108,15 @@
         {{ bannerMessageInput }}
         {{ bannerMessageWelshInput }}
         {{ typeOfCommunicationInput }}
-        {{ submitButton() }}
-        <a class="govuk-link" id='cancel-edit-communication' href='/user-communication-management'>{{ cancelButton }}</a>
+        <div class="govuk-button-group">
+            {{ submitButton() }}
+            {{ govukButton({
+                text: cancelButton,
+                classes: "govuk-button--secondary",
+                href: "/user-communication-management",
+                id: "cancel-edit-communication"
+            }) }}
+        </div>
     </form>
 
 {% endblock %}
