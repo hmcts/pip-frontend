@@ -278,11 +278,16 @@ export class UserCommunicationManagementService {
         return {
             ...cloneDeep(i18n),
             header: this.getTableHeaders(),
-            userCommunicationData: this.fetchUserCommunicationSummary(formData, req.lng, i18n['typeOfCommunicationValues'], {
-                roles: i18n['roles'],
-                provenances: i18n['provenances'],
-                venues: venueMap,
-            }),
+            userCommunicationData: this.fetchUserCommunicationSummary(
+                formData,
+                req.lng,
+                i18n['typeOfCommunicationValues'],
+                {
+                    roles: i18n['roles'],
+                    provenances: i18n['provenances'],
+                    venues: venueMap,
+                }
+            ),
             displayError,
         };
     }

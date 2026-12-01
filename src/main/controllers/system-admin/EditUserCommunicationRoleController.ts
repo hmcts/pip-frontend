@@ -7,7 +7,10 @@ const userCommunicationManagementService = new UserCommunicationManagementServic
 export default class EditUserCommunicationRoleController {
     public get(req: PipRequest, res: Response): void {
         const i18n = req.i18n.getDataByLanguage(req.lng)['edit-user-communication-role'];
-        res.render('system-admin/edit-user-communication-role', userCommunicationManagementService.getSelectionViewData(req, i18n, 'userRoles'));
+        res.render(
+            'system-admin/edit-user-communication-role',
+            userCommunicationManagementService.getSelectionViewData(req, i18n, 'userRoles')
+        );
     }
 
     public post(req: PipRequest, res: Response): void {

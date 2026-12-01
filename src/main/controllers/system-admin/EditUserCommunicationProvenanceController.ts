@@ -7,7 +7,10 @@ const userCommunicationManagementService = new UserCommunicationManagementServic
 export default class EditUserCommunicationProvenanceController {
     public get(req: PipRequest, res: Response): void {
         const i18n = req.i18n.getDataByLanguage(req.lng)['edit-user-communication-provenance'];
-        res.render('system-admin/edit-user-communication-provenance', userCommunicationManagementService.getSelectionViewData(req, i18n, 'userProvenances'));
+        res.render(
+            'system-admin/edit-user-communication-provenance',
+            userCommunicationManagementService.getSelectionViewData(req, i18n, 'userProvenances')
+        );
     }
 
     public post(req: PipRequest, res: Response): void {

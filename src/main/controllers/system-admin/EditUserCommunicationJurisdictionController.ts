@@ -8,10 +8,13 @@ const userCommunicationManagementService = new UserCommunicationManagementServic
 export default class EditUserCommunicationJurisdictionController {
     public get(req: PipRequest, res: Response): void {
         const i18n = req.i18n.getDataByLanguage(req.lng)['edit-user-communication-jurisdiction'];
-        res.render('system-admin/edit-user-communication-jurisdiction', userCommunicationManagementService.getSelectionViewData(req, i18n, 'subJurisdictions', {
-            jurisdictionLookup: userCommunicationManagementService.getSortedJurisdictionLookup(req.lng),
-            welshJurisdictionLookup,
-        }));
+        res.render(
+            'system-admin/edit-user-communication-jurisdiction',
+            userCommunicationManagementService.getSelectionViewData(req, i18n, 'subJurisdictions', {
+                jurisdictionLookup: userCommunicationManagementService.getSortedJurisdictionLookup(req.lng),
+                welshJurisdictionLookup,
+            })
+        );
     }
 
     public post(req: PipRequest, res: Response): void {
@@ -28,7 +31,10 @@ export default class EditUserCommunicationJurisdictionController {
                 displayError: true,
             });
         } else {
-            formData.subJurisdictions = userCommunicationManagementService.sortSubJurisdictions(subJurisdictions, req.lng);
+            formData.subJurisdictions = userCommunicationManagementService.sortSubJurisdictions(
+                subJurisdictions,
+                req.lng
+            );
             res.cookie('formCookie', JSON.stringify(formData), { secure: true, httpOnly: true });
             res.redirect('/edit-user-communication-summary');
         }

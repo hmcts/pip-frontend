@@ -12,7 +12,10 @@ const userManagementService = new UserManagementService();
 export default class EditUserCommunicationSummaryController {
     public async get(req: PipRequest, res: Response): Promise<void> {
         const i18n = req.i18n.getDataByLanguage(req.lng)['edit-user-communication-summary'];
-        res.render('system-admin/edit-user-communication-summary', await userCommunicationManagementService.getSummaryViewData(req, i18n));
+        res.render(
+            'system-admin/edit-user-communication-summary',
+            await userCommunicationManagementService.getSummaryViewData(req, i18n)
+        );
     }
 
     public async post(req: PipRequest, res: Response): Promise<void> {
@@ -39,7 +42,10 @@ export default class EditUserCommunicationSummaryController {
             res.redirect('/edit-user-communication-success');
         } else {
             const i18n = req.i18n.getDataByLanguage(req.lng)['edit-user-communication-summary'];
-            res.render('system-admin/edit-user-communication-summary', await userCommunicationManagementService.getSummaryViewData(req, i18n, true));
+            res.render(
+                'system-admin/edit-user-communication-summary',
+                await userCommunicationManagementService.getSummaryViewData(req, i18n, true)
+            );
         }
     }
 }

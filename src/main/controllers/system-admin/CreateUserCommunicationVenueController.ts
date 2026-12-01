@@ -11,9 +11,12 @@ export default class CreateUserCommunicationVenueController {
         const i18n = req.i18n.getDataByLanguage(req.lng)['create-user-communication-venue'];
         const alphabetisedList = await locationService.generateAlphabetisedAllCourtList(req.lng);
 
-        res.render('system-admin/create-user-communication-venue', userCommunicationManagementService.getSelectionViewData(req, i18n, 'venues', {
-            alphabetisedList,
-        }));
+        res.render(
+            'system-admin/create-user-communication-venue',
+            userCommunicationManagementService.getSelectionViewData(req, i18n, 'venues', {
+                alphabetisedList,
+            })
+        );
     }
 
     public async post(req: PipRequest, res: Response): Promise<void> {
