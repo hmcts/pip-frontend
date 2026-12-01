@@ -22,7 +22,10 @@ export default class CreateUserCommunicationVenueController {
         const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
         const body = req.body;
 
-        const venues = body.venues ? (Array.isArray(body.venues) ? body.venues : [body.venues]) : [];
+        let venues = [];
+        if (body.venues) {
+            venues = Array.isArray(body.venues) ? body.venues : [body.venues];
+        }
 
         if (venues.length === 0) {
             const alphabetisedList = await locationService.generateAlphabetisedAllCourtList(req.lng);
