@@ -11,9 +11,12 @@ export default class EditUserCommunicationVenueController {
         const i18n = req.i18n.getDataByLanguage(req.lng)['edit-user-communication-venue'];
         const alphabetisedList = await locationService.generateAlphabetisedAllCourtList(req.lng);
 
-        res.render('system-admin/edit-user-communication-venue', userCommunicationManagementService.getSelectionViewData(req, i18n, 'venues', {
-            alphabetisedList,
-        }));
+        res.render(
+            'system-admin/edit-user-communication-venue',
+            userCommunicationManagementService.getSelectionViewData(req, i18n, 'venues', {
+                alphabetisedList,
+            })
+        );
     }
 
     public async post(req: PipRequest, res: Response): Promise<void> {
