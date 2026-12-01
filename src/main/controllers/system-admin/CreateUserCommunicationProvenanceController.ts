@@ -1,31 +1,23 @@
 import { PipRequest } from 'models/request/PipRequest';
 import { Response } from 'express';
-import { cloneDeep } from 'lodash';
+import { UserCommunicationManagementService } from '../../service/UserCommunicationManagementService';
+
+const userCommunicationManagementService = new UserCommunicationManagementService();
 
 export default class CreateUserCommunicationProvenanceController {
     public get(req: PipRequest, res: Response): void {
-        const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
-        const userProvenances = formData.userProvenances || [];
-
-        res.render('system-admin/create-user-communication-provenance', {
-            ...cloneDeep(req.i18n.getDataByLanguage(req.lng)['create-user-communication-provenance']),
-            userProvenances,
-        });
+        const i18n = req.i18n.getDataByLanguage(req.lng)['create-user-communication-provenance'];
+        res.render('system-admin/create-user-communication-provenance', userCommunicationManagementService.getSelectionViewData(req, i18n, 'userProvenances'));
     }
 
     public post(req: PipRequest, res: Response): void {
         const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
-        const body = req.body;
-
-        let userProvenances = [];
-        if (body.userProvenances) {
-            userProvenances = Array.isArray(body.userProvenances) ? body.userProvenances : [body.userProvenances];
-        }
+        const i18n = req.i18n.getDataByLanguage(req.lng)['create-user-communication-provenance'];
+        const userProvenances = userCommunicationManagementService.getSelectedValues(req.body, 'userProvenances');
 
         if (userProvenances.length === 0) {
             res.render('system-admin/create-user-communication-provenance', {
-                ...cloneDeep(req.i18n.getDataByLanguage(req.lng)['create-user-communication-provenance']),
-                userProvenances: [],
+                ...userCommunicationManagementService.getSelectionViewData(req, i18n, 'userProvenances'),
                 displayError: true,
             });
         } else {

@@ -1,31 +1,23 @@
 import { PipRequest } from 'models/request/PipRequest';
 import { Response } from 'express';
-import { cloneDeep } from 'lodash';
+import { UserCommunicationManagementService } from '../../service/UserCommunicationManagementService';
+
+const userCommunicationManagementService = new UserCommunicationManagementService();
 
 export default class CreateUserCommunicationRoleController {
     public get(req: PipRequest, res: Response): void {
-        const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
-        const userRoles = formData.userRoles || [];
-
-        res.render('system-admin/create-user-communication-role', {
-            ...cloneDeep(req.i18n.getDataByLanguage(req.lng)['create-user-communication-role']),
-            userRoles,
-        });
+        const i18n = req.i18n.getDataByLanguage(req.lng)['create-user-communication-role'];
+        res.render('system-admin/create-user-communication-role', userCommunicationManagementService.getSelectionViewData(req, i18n, 'userRoles'));
     }
 
     public post(req: PipRequest, res: Response): void {
         const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
-        const body = req.body;
-
-        let userRoles = [];
-        if (body.userRoles) {
-            userRoles = Array.isArray(body.userRoles) ? body.userRoles : [body.userRoles];
-        }
+        const i18n = req.i18n.getDataByLanguage(req.lng)['create-user-communication-role'];
+        const userRoles = userCommunicationManagementService.getSelectedValues(req.body, 'userRoles');
 
         if (userRoles.length === 0) {
             res.render('system-admin/create-user-communication-role', {
-                ...cloneDeep(req.i18n.getDataByLanguage(req.lng)['create-user-communication-role']),
-                userRoles: [],
+                ...userCommunicationManagementService.getSelectionViewData(req, i18n, 'userRoles'),
                 displayError: true,
             });
         } else {
