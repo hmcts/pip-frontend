@@ -17,7 +17,10 @@ export default class EditUserCommunicationRoleController {
         const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
         const body = req.body;
 
-        const userRoles = body.userRoles ? (Array.isArray(body.userRoles) ? body.userRoles : [body.userRoles]) : [];
+        let userRoles = [];
+        if (body.userRoles) {
+            userRoles = Array.isArray(body.userRoles) ? body.userRoles : [body.userRoles];
+        }
 
         if (userRoles.length === 0) {
             res.render('system-admin/edit-user-communication-role', {

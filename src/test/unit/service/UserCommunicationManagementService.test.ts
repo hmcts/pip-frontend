@@ -408,4 +408,47 @@ describe('User communication management service', () => {
             expect(result[2]).to.equal('Crime');
         });
     });
+
+    describe('generateSubJurisdictions', () => {
+        it('should return empty array if no Jurisdiction in body', () => {
+            const body = {};
+            const result = userCommunicationManagementService.generateSubJurisdictions(body);
+            expect(result).to.be.empty;
+        });
+
+        it('should return main jurisdiction and its sub-jurisdictions from body', () => {
+            const body = {
+                Jurisdiction: 'Civil',
+                Civil: 'County Court',
+            };
+            const result = userCommunicationManagementService.generateSubJurisdictions(body);
+            expect(result).to.have.lengthOf(2);
+            expect(result[0]).to.equal('Civil');
+            expect(result[1]).to.equal('County Court');
+        });
+
+        it('should handle array of main jurisdictions and their sub-jurisdictions', () => {
+            const body = {
+                Jurisdiction: ['Civil', 'Crime'],
+                Civil: ['County Court', 'High Court'],
+                Crime: 'Crown Court',
+            };
+            const result = userCommunicationManagementService.generateSubJurisdictions(body);
+            expect(result).to.have.lengthOf(5);
+            expect(result[0]).to.equal('Civil');
+            expect(result[1]).to.equal('Crime');
+            expect(result[2]).to.equal('County Court');
+            expect(result[3]).to.equal('High Court');
+            expect(result[4]).to.equal('Crown Court');
+        });
+
+        it('should handle main jurisdiction without sub-jurisdictions', () => {
+            const body = {
+                Jurisdiction: 'Civil',
+            };
+            const result = userCommunicationManagementService.generateSubJurisdictions(body);
+            expect(result).to.have.lengthOf(1);
+            expect(result[0]).to.equal('Civil');
+        });
+    });
 });

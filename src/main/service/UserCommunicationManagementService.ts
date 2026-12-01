@@ -236,4 +236,28 @@ export class UserCommunicationManagementService {
             return labelA.localeCompare(labelB, language);
         });
     }
+
+    public generateSubJurisdictions(body: any): string[] {
+        let selectedJurisdictions = [];
+        if (body.Jurisdiction) {
+            selectedJurisdictions = Array.isArray(body.Jurisdiction) ? body.Jurisdiction : [body.Jurisdiction];
+        }
+        const subJurisdictions = [];
+
+        // Add main jurisdictions to the list
+        selectedJurisdictions.forEach(j => subJurisdictions.push(j));
+
+        // Add sub-jurisdictions for each selected main jurisdiction
+        selectedJurisdictions.forEach(j => {
+            const subs = body[j];
+            if (subs) {
+                if (Array.isArray(subs)) {
+                    subs.forEach(s => subJurisdictions.push(s));
+                } else {
+                    subJurisdictions.push(subs);
+                }
+            }
+        });
+        return subJurisdictions;
+    }
 }

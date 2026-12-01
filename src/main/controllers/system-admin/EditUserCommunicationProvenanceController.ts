@@ -17,11 +17,10 @@ export default class EditUserCommunicationProvenanceController {
         const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
         const body = req.body;
 
-        const userProvenances = body.userProvenances
-            ? Array.isArray(body.userProvenances)
-                ? body.userProvenances
-                : [body.userProvenances]
-            : [];
+        let userProvenances = [];
+        if (body.userProvenances) {
+            userProvenances = Array.isArray(body.userProvenances) ? body.userProvenances : [body.userProvenances];
+        }
 
         if (userProvenances.length === 0) {
             res.render('system-admin/edit-user-communication-provenance', {
