@@ -3,7 +3,7 @@ import { Response } from 'express';
 import { cloneDeep } from 'lodash';
 
 export default class CreateUserCommunicationRoleController {
-    public async get(req: PipRequest, res: Response): Promise<void> {
+    public get(req: PipRequest, res: Response): void {
         const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
         const userRoles = formData.userRoles || [];
 

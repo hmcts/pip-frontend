@@ -6,7 +6,7 @@ import jurisdictionLookup from '../../resources/jurisdictionTypeLookup.json';
 import welshJurisdictionLookup from '../../resources/welshJurisdictionLookup.json';
 
 export default class EditUserCommunicationJurisdictionController {
-    public async get(req: PipRequest, res: Response): Promise<void> {
+    public get(req: PipRequest, res: Response): void {
         const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
         const subJurisdictions = formData.subJurisdictions || [];
 
