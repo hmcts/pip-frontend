@@ -54,86 +54,24 @@ describe('Create user communication controller', () => {
     });
 
     describe('post', () => {
-        it('should redirect to summary page when all users is selected', async () => {
+        it.each([
+            { type: 'ALL_USERS', redirectPath: '/create-user-communication-summary' },
+            { type: 'JURISDICTION', redirectPath: '/create-user-communication-jurisdiction' },
+            { type: 'USER_ROLE', redirectPath: '/create-user-communication-role' },
+            { type: 'USER_PROVENANCE', redirectPath: '/create-user-communication-provenance' },
+            { type: 'VENUE', redirectPath: '/create-user-communication-venue' },
+        ])('should redirect to the correct page when $type is selected', async ({ type, redirectPath }) => {
             const responseMock = sinon.mock(response);
             request.body = {
                 bannerMessage: 'test',
                 bannerMessageWelsh: 'test',
-                typeOfCommunication: 'ALL_USERS',
+                typeOfCommunication: type,
             };
 
             sinon.stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationFormErrors').returns(null);
 
             responseMock.expects('cookie').once();
-            responseMock.expects('redirect').once().withArgs('/create-user-communication-summary');
-
-            await createUserCommunicationController.post(request, response);
-            responseMock.verify();
-        });
-
-        it('should redirect to jurisdiction page when jurisdiction is selected', async () => {
-            const responseMock = sinon.mock(response);
-            request.body = {
-                bannerMessage: 'test',
-                bannerMessageWelsh: 'test',
-                typeOfCommunication: 'JURISDICTION',
-            };
-
-            sinon.stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationFormErrors').returns(null);
-
-            responseMock.expects('cookie').once();
-            responseMock.expects('redirect').once().withArgs('/create-user-communication-jurisdiction');
-
-            await createUserCommunicationController.post(request, response);
-            responseMock.verify();
-        });
-
-        it('should redirect to role page when role is selected', async () => {
-            const responseMock = sinon.mock(response);
-            request.body = {
-                bannerMessage: 'test',
-                bannerMessageWelsh: 'test',
-                typeOfCommunication: 'USER_ROLE',
-            };
-
-            sinon.stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationFormErrors').returns(null);
-
-            responseMock.expects('cookie').once();
-            responseMock.expects('redirect').once().withArgs('/create-user-communication-role');
-
-            await createUserCommunicationController.post(request, response);
-            responseMock.verify();
-        });
-
-        it('should redirect to provenance page when provenance is selected', async () => {
-            const responseMock = sinon.mock(response);
-            request.body = {
-                bannerMessage: 'test',
-                bannerMessageWelsh: 'test',
-                typeOfCommunication: 'USER_PROVENANCE',
-            };
-
-            sinon.stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationFormErrors').returns(null);
-
-            responseMock.expects('cookie').once();
-            responseMock.expects('redirect').once().withArgs('/create-user-communication-provenance');
-
-            await createUserCommunicationController.post(request, response);
-            responseMock.verify();
-        });
-
-        it('should redirect to venue page when venue is selected', async () => {
-            const responseMock = sinon.mock(response);
-            request.body = {
-                bannerMessage: 'test',
-                bannerMessageWelsh: 'test',
-                typeOfCommunication: 'VENUE',
-            };
-
-            sinon.stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationFormErrors').returns(null);
-
-            responseMock.expects('cookie').once();
-            responseMock.expects('redirect').once().withArgs('/create-user-communication-venue');
+            responseMock.expects('redirect').once().withArgs(redirectPath);
 
             await createUserCommunicationController.post(request, response);
             responseMock.verify();

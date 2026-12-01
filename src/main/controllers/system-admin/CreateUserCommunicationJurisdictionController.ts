@@ -22,29 +22,7 @@ export default class CreateUserCommunicationJurisdictionController {
 
     public post(req: PipRequest, res: Response): void {
         const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
-        const body = req.body;
-
-        const selectedJurisdictions = body.Jurisdiction
-            ? Array.isArray(body.Jurisdiction)
-                ? body.Jurisdiction
-                : [body.Jurisdiction]
-            : [];
-        const subJurisdictions = [];
-
-        // Add main jurisdictions to the list
-        selectedJurisdictions.forEach(j => subJurisdictions.push(j));
-
-        // Add sub-jurisdictions for each selected main jurisdiction
-        selectedJurisdictions.forEach(j => {
-            const subs = body[j];
-            if (subs) {
-                if (Array.isArray(subs)) {
-                    subs.forEach(s => subJurisdictions.push(s));
-                } else {
-                    subJurisdictions.push(subs);
-                }
-            }
-        });
+        const subJurisdictions = userCommunicationManagementService.generateSubJurisdictions(req.body);
 
         if (subJurisdictions.length === 0) {
             res.render('system-admin/create-user-communication-jurisdiction', {
