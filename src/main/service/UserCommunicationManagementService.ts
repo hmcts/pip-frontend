@@ -1,9 +1,13 @@
 import { UserCommunication } from 'models/UserCommunication';
+import { PipRequest } from 'models/request/PipRequest';
 import { UserCommunicationRequests } from '../resources/requests/UserCommunicationRequests';
 import welshJurisdictionLookup from '../resources/welshJurisdictionLookup.json';
 import jurisdictionLookup from '../resources/jurisdictionTypeLookup.json';
+import { LocationService } from './LocationService';
+import { cloneDeep } from 'lodash';
 
 const userCommunicationRequest = new UserCommunicationRequests();
+const locationService = new LocationService();
 
 export class UserCommunicationManagementService {
     /**
@@ -259,5 +263,44 @@ export class UserCommunicationManagementService {
             }
         });
         return subJurisdictions;
+    }
+
+    public async getSummaryViewData(req: PipRequest, i18n: any, displayError = false): Promise<any> {
+        const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
+        const venueMap = {};
+        if (formData.typeOfCommunication === 'VENUE') {
+            const venues = await locationService.fetchAllLocations(req.lng);
+            venues.forEach(v => {
+                venueMap[v.locationId] = v.name;
+            });
+        }
+
+        return {
+            ...cloneDeep(i18n),
+            header: this.getTableHeaders(),
+            userCommunicationData: this.fetchUserCommunicationSummary(formData, req.lng, i18n['typeOfCommunicationValues'], {
+                roles: i18n['roles'],
+                provenances: i18n['provenances'],
+                venues: venueMap,
+            }),
+            displayError,
+        };
+    }
+
+    public getSelectionViewData(req: PipRequest, i18n: any, propertyName: string, additionalData = {}): any {
+        const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
+        return {
+            ...cloneDeep(i18n),
+            [propertyName]: formData[propertyName] || [],
+            ...additionalData,
+        };
+    }
+
+    public getSelectedValues(body: any, propertyName: string): any[] {
+        const value = body[propertyName];
+        if (value) {
+            return Array.isArray(value) ? value : [value];
+        }
+        return [];
     }
 }
