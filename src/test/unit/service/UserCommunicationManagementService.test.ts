@@ -362,4 +362,50 @@ describe('User communication management service', () => {
             deleteStub.restore();
         });
     });
+
+    describe('getSortedJurisdictionLookup', () => {
+        it('should return sorted jurisdictions in English', () => {
+            const result = userCommunicationManagementService.getSortedJurisdictionLookup('en');
+            const keys = Object.keys(result);
+            expect(keys[0]).to.equal('Civil');
+            expect(keys[1]).to.equal('Crime');
+            expect(keys[2]).to.equal('Family');
+            expect(keys[3]).to.equal('Tribunal');
+        });
+
+        it('should return sorted jurisdictions in Welsh', () => {
+            const result = userCommunicationManagementService.getSortedJurisdictionLookup('cy');
+            const keys = Object.keys(result);
+            expect(keys[0]).to.equal('Civil');
+            expect(keys[1]).to.equal('Family');
+            expect(keys[2]).to.equal('Tribunal');
+            expect(keys[3]).to.equal('Crime');
+        });
+
+        it('should return sorted sub-jurisdictions in English', () => {
+            const result = userCommunicationManagementService.getSortedJurisdictionLookup('en');
+            const crimeSub = result['Crime'];
+            expect(crimeSub[0]).to.equal('Court of Appeal (Criminal Division)');
+            expect(crimeSub[1]).to.equal('Crown Court');
+            expect(crimeSub[2]).to.equal('Magistrates Court');
+        });
+    });
+
+    describe('sortSubJurisdictions', () => {
+        it('should sort sub-jurisdictions in English', () => {
+            const subJurisdictions = ['Magistrates Court', 'Crown Court', 'Civil Court'];
+            const result = userCommunicationManagementService.sortSubJurisdictions(subJurisdictions, 'en');
+            expect(result[0]).to.equal('Civil Court');
+            expect(result[1]).to.equal('Crown Court');
+            expect(result[2]).to.equal('Magistrates Court');
+        });
+
+        it('should sort sub-jurisdictions in Welsh', () => {
+            const subJurisdictions = ['Crime', 'Civil', 'Family'];
+            const result = userCommunicationManagementService.sortSubJurisdictions(subJurisdictions, 'cy');
+            expect(result[0]).to.equal('Civil');
+            expect(result[1]).to.equal('Family');
+            expect(result[2]).to.equal('Crime');
+        });
+    });
 });

@@ -1,9 +1,11 @@
 import { PipRequest } from 'models/request/PipRequest';
 import { Response } from 'express';
 import { cloneDeep } from 'lodash';
+import { UserCommunicationManagementService } from '../../service/UserCommunicationManagementService';
 
-import jurisdictionLookup from '../../resources/jurisdictionTypeLookup.json';
 import welshJurisdictionLookup from '../../resources/welshJurisdictionLookup.json';
+
+const userCommunicationManagementService = new UserCommunicationManagementService();
 
 export default class CreateUserCommunicationJurisdictionController {
     public get(req: PipRequest, res: Response): void {
@@ -12,7 +14,7 @@ export default class CreateUserCommunicationJurisdictionController {
 
         res.render('system-admin/create-user-communication-jurisdiction', {
             ...cloneDeep(req.i18n.getDataByLanguage(req.lng)['create-user-communication-jurisdiction']),
-            jurisdictionLookup: this.sortJurisdictionLookup(req.lng),
+            jurisdictionLookup: userCommunicationManagementService.getSortedJurisdictionLookup(req.lng),
             welshJurisdictionLookup,
             subJurisdictions,
         });
@@ -47,37 +49,18 @@ export default class CreateUserCommunicationJurisdictionController {
         if (subJurisdictions.length === 0) {
             res.render('system-admin/create-user-communication-jurisdiction', {
                 ...cloneDeep(req.i18n.getDataByLanguage(req.lng)['create-user-communication-jurisdiction']),
-                jurisdictionLookup: this.sortJurisdictionLookup(req.lng),
+                jurisdictionLookup: userCommunicationManagementService.getSortedJurisdictionLookup(req.lng),
                 welshJurisdictionLookup,
                 subJurisdictions: [],
                 displayError: true,
             });
         } else {
-            formData.subJurisdictions = subJurisdictions.sort((a, b) => {
-                const labelA = req.lng === 'cy' && welshJurisdictionLookup[a] ? welshJurisdictionLookup[a] : a;
-                const labelB = req.lng === 'cy' && welshJurisdictionLookup[b] ? welshJurisdictionLookup[b] : b;
-                return labelA.localeCompare(labelB, req.lng);
-            });
+            formData.subJurisdictions = userCommunicationManagementService.sortSubJurisdictions(
+                subJurisdictions,
+                req.lng
+            );
             res.cookie('formCookie', JSON.stringify(formData), { secure: true });
             res.redirect('/create-user-communication-summary');
         }
-    }
-
-    private sortJurisdictionLookup(language: string): object {
-        const sortedLookup = {};
-        const keys = Object.keys(jurisdictionLookup).sort((a, b) => {
-            const labelA = language === 'cy' && welshJurisdictionLookup[a] ? welshJurisdictionLookup[a] : a;
-            const labelB = language === 'cy' && welshJurisdictionLookup[b] ? welshJurisdictionLookup[b] : b;
-            return labelA.localeCompare(labelB, language);
-        });
-
-        keys.forEach(key => {
-            sortedLookup[key] = cloneDeep(jurisdictionLookup[key]).sort((a, b) => {
-                const labelA = language === 'cy' && welshJurisdictionLookup[a] ? welshJurisdictionLookup[a] : a;
-                const labelB = language === 'cy' && welshJurisdictionLookup[b] ? welshJurisdictionLookup[b] : b;
-                return labelA.localeCompare(labelB, language);
-            });
-        });
-        return sortedLookup;
     }
 }

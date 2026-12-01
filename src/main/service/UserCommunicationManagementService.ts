@@ -1,6 +1,7 @@
 import { UserCommunication } from 'models/UserCommunication';
 import { UserCommunicationRequests } from '../resources/requests/UserCommunicationRequests';
 import welshJurisdictionLookup from '../resources/welshJurisdictionLookup.json';
+import jurisdictionLookup from '../resources/jurisdictionTypeLookup.json';
 
 const userCommunicationRequest = new UserCommunicationRequests();
 
@@ -208,5 +209,31 @@ export class UserCommunicationManagementService {
             venues: formData.venues || [],
             subJurisdictions: formData.subJurisdictions || [],
         };
+    }
+
+    public getSortedJurisdictionLookup(language: string): object {
+        const sortedLookup = {};
+        const keys = Object.keys(jurisdictionLookup).sort((a, b) => {
+            const labelA = language === 'cy' && welshJurisdictionLookup[a] ? welshJurisdictionLookup[a] : a;
+            const labelB = language === 'cy' && welshJurisdictionLookup[b] ? welshJurisdictionLookup[b] : b;
+            return labelA.localeCompare(labelB, language);
+        });
+
+        keys.forEach(key => {
+            sortedLookup[key] = [...jurisdictionLookup[key]].sort((a, b) => {
+                const labelA = language === 'cy' && welshJurisdictionLookup[a] ? welshJurisdictionLookup[a] : a;
+                const labelB = language === 'cy' && welshJurisdictionLookup[b] ? welshJurisdictionLookup[b] : b;
+                return labelA.localeCompare(labelB, language);
+            });
+        });
+        return sortedLookup;
+    }
+
+    public sortSubJurisdictions(subJurisdictions: string[], language: string): string[] {
+        return [...subJurisdictions].sort((a, b) => {
+            const labelA = language === 'cy' && welshJurisdictionLookup[a] ? welshJurisdictionLookup[a] : a;
+            const labelB = language === 'cy' && welshJurisdictionLookup[b] ? welshJurisdictionLookup[b] : b;
+            return labelA.localeCompare(labelB, language);
+        });
     }
 }
