@@ -23,9 +23,7 @@ export default class EditUserCommunicationRoleController {
                 displayError: true,
             });
         } else {
-            const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
-            formData.userRoles = userRoles;
-            res.cookie('formCookie', JSON.stringify(formData), { secure: true, httpOnly: true });
+            userCommunicationManagementService.updateFormDataCookie(req, res, 'userRoles', userRoles);
             res.redirect('/edit-user-communication-summary');
         }
     }
