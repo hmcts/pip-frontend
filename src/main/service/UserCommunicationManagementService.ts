@@ -1,5 +1,6 @@
 import { UserCommunication } from 'models/UserCommunication';
 import { PipRequest } from 'models/request/PipRequest';
+import { Response as ExpressResponse } from 'express';
 import { UserCommunicationRequests } from '../resources/requests/UserCommunicationRequests';
 import welshJurisdictionLookup from '../resources/welshJurisdictionLookup.json';
 import jurisdictionLookup from '../resources/jurisdictionTypeLookup.json';
@@ -310,6 +311,20 @@ export class UserCommunicationManagementService {
     public async getVenueAdditionalData(req: PipRequest): Promise<any> {
         const alphabetisedList = await locationService.generateAlphabetisedAllCourtList(req.lng);
         return { alphabetisedList };
+    }
+
+    public getJurisdictionSelections(req: PipRequest): string[] {
+        let subJurisdictions = this.generateSubJurisdictions(req.body);
+        if (subJurisdictions.length > 0) {
+            subJurisdictions = this.sortSubJurisdictions(subJurisdictions, req.lng);
+        }
+        return subJurisdictions;
+    }
+
+    public updateFormDataCookie(req: PipRequest, res: ExpressResponse, propertyName: string, values: any[]): void {
+        const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
+        formData[propertyName] = values;
+        res.cookie('formCookie', JSON.stringify(formData), { secure: true, httpOnly: true });
     }
 
     public getSelectionViewData(req: PipRequest, i18n: any, propertyName: string, additionalData = {}): any {

@@ -23,9 +23,7 @@ export default class CreateUserCommunicationVenueController {
                 displayError: true,
             });
         } else {
-            const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
-            formData.venues = venues;
-            res.cookie('formCookie', JSON.stringify(formData), { secure: true, httpOnly: true });
+            userCommunicationManagementService.updateFormDataCookie(req, res, 'venues', venues);
             res.redirect('/create-user-communication-summary');
         }
     }

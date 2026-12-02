@@ -15,11 +15,7 @@ export default class CreateUserCommunicationJurisdictionController {
 
     public post(req: PipRequest, res: Response): void {
         const i18n = req.i18n.getDataByLanguage(req.lng)['create-user-communication-jurisdiction'];
-        let subJurisdictions = userCommunicationManagementService.generateSubJurisdictions(req.body);
-
-        if (subJurisdictions.length > 0) {
-            subJurisdictions = userCommunicationManagementService.sortSubJurisdictions(subJurisdictions, req.lng);
-        }
+        const subJurisdictions = userCommunicationManagementService.getJurisdictionSelections(req);
 
         if (subJurisdictions.length === 0) {
             res.render('system-admin/create-user-communication-jurisdiction', {
@@ -27,9 +23,7 @@ export default class CreateUserCommunicationJurisdictionController {
                 displayError: true,
             });
         } else {
-            const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
-            formData.subJurisdictions = subJurisdictions;
-            res.cookie('formCookie', JSON.stringify(formData), { secure: true, httpOnly: true });
+            userCommunicationManagementService.updateFormDataCookie(req, res, 'subJurisdictions', subJurisdictions);
             res.redirect('/create-user-communication-summary');
         }
     }
