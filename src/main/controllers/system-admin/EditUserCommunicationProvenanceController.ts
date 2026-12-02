@@ -14,7 +14,6 @@ export default class EditUserCommunicationProvenanceController {
     }
 
     public post(req: PipRequest, res: Response): void {
-        const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
         const i18n = req.i18n.getDataByLanguage(req.lng)['edit-user-communication-provenance'];
         const userProvenances = userCommunicationManagementService.getSelectedValues(req.body, 'userProvenances');
 
@@ -24,6 +23,7 @@ export default class EditUserCommunicationProvenanceController {
                 displayError: true,
             });
         } else {
+            const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
             formData.userProvenances = userProvenances;
             res.cookie('formCookie', JSON.stringify(formData), { secure: true, httpOnly: true });
             res.redirect('/edit-user-communication-summary');

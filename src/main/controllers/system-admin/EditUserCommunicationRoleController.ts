@@ -14,7 +14,6 @@ export default class EditUserCommunicationRoleController {
     }
 
     public post(req: PipRequest, res: Response): void {
-        const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
         const i18n = req.i18n.getDataByLanguage(req.lng)['edit-user-communication-role'];
         const userRoles = userCommunicationManagementService.getSelectedValues(req.body, 'userRoles');
 
@@ -24,6 +23,7 @@ export default class EditUserCommunicationRoleController {
                 displayError: true,
             });
         } else {
+            const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
             formData.userRoles = userRoles;
             res.cookie('formCookie', JSON.stringify(formData), { secure: true, httpOnly: true });
             res.redirect('/edit-user-communication-summary');
