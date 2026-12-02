@@ -292,6 +292,26 @@ export class UserCommunicationManagementService {
         };
     }
 
+    public getJurisdictionViewData(req: PipRequest, i18n: any): any {
+        return this.getSelectionViewData(req, i18n, 'subJurisdictions', this.getJurisdictionAdditionalData(req));
+    }
+
+    public getJurisdictionAdditionalData(req: PipRequest): any {
+        return {
+            jurisdictionLookup: this.getSortedJurisdictionLookup(req.lng),
+            welshJurisdictionLookup,
+        };
+    }
+
+    public async getVenueViewData(req: PipRequest, i18n: any): Promise<any> {
+        return this.getSelectionViewData(req, i18n, 'venues', await this.getVenueAdditionalData(req));
+    }
+
+    public async getVenueAdditionalData(req: PipRequest): Promise<any> {
+        const alphabetisedList = await locationService.generateAlphabetisedAllCourtList(req.lng);
+        return { alphabetisedList };
+    }
+
     public getSelectionViewData(req: PipRequest, i18n: any, propertyName: string, additionalData = {}): any {
         const formData = req.cookies?.formCookie ? JSON.parse(req.cookies['formCookie']) : {};
         return {
