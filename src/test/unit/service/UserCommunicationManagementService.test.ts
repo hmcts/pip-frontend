@@ -1,6 +1,7 @@
 import { expect } from 'chai';
 import { UserCommunicationManagementService } from '../../../main/service/UserCommunicationManagementService';
 import { UserCommunicationRequests } from '../../../main/resources/requests/UserCommunicationRequests';
+import { LocationService } from '../../../main/service/LocationService';
 import sinon from 'sinon';
 
 const userCommunicationManagementService = new UserCommunicationManagementService();
@@ -449,6 +450,68 @@ describe('User communication management service', () => {
             const result = userCommunicationManagementService.generateSubJurisdictions(body);
             expect(result).to.have.lengthOf(1);
             expect(result[0]).to.equal('Civil');
+        });
+    });
+
+    describe('buildDeleteViewData', () => {
+        const userCommunication = {
+            userCommunicationId: '123',
+            bannerMessage: 'message',
+            typeOfCommunication: 'USER_ROLE',
+            userRoles: ['ROLE_A'],
+        };
+        const i18n = {
+            title: 'Delete',
+            typeOfCommunicationValues: { USER_ROLE: 'User Role' },
+            roles: { ROLE_A: 'Role A' },
+            provenances: {},
+        };
+
+        it('should return correct view data for non-venue communication', async () => {
+            const result = await userCommunicationManagementService.buildDeleteViewData(userCommunication, 'en', i18n);
+            expect(result.title).to.equal('Delete');
+            expect(result.header).to.have.lengthOf(3);
+            expect(result.userCommunicationData[0]).to.have.lengthOf(3);
+            expect(result.userCommunicationData[0][1].text).to.equal('User Role');
+            expect(result.userCommunicationData[0][2].text).to.equal('Role A');
+            expect(result.userCommunicationId).to.equal('123');
+            expect(result.displayError).to.be.false;
+        });
+
+        it('should return correct view data for venue communication', async () => {
+            const venueCommunication = {
+                ...userCommunication,
+                typeOfCommunication: 'VENUE',
+                venues: ['1'],
+            };
+            const venueI18n = {
+                ...i18n,
+                typeOfCommunicationValues: { VENUE: 'Venue' },
+                venues: { '1': 'Venue 1' },
+            };
+            const fetchAllLocationsStub = sinon
+                .stub(LocationService.prototype, 'fetchAllLocations')
+                .resolves([{ locationId: '1', name: 'Venue 1' } as any]);
+
+            const result = await userCommunicationManagementService.buildDeleteViewData(
+                venueCommunication,
+                'en',
+                venueI18n
+            );
+            expect(result.userCommunicationData[0][1].text).to.equal('Venue');
+            expect(result.userCommunicationData[0][2].text).to.equal('Venue 1');
+            expect(fetchAllLocationsStub.calledOnce).to.be.true;
+            fetchAllLocationsStub.restore();
+        });
+
+        it('should return view data with displayError true', async () => {
+            const result = await userCommunicationManagementService.buildDeleteViewData(
+                userCommunication,
+                'en',
+                i18n,
+                true
+            );
+            expect(result.displayError).to.be.true;
         });
     });
 });
