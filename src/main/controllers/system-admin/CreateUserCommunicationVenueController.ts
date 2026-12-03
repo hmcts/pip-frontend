@@ -1,30 +1,13 @@
-import { PipRequest } from 'models/request/PipRequest';
-import { Response } from 'express';
-import { UserCommunicationManagementService } from '../../service/UserCommunicationManagementService';
+import UserCommunicationSelectionController from './UserCommunicationSelectionController';
 
-const userCommunicationManagementService = new UserCommunicationManagementService();
-
-export default class CreateUserCommunicationVenueController {
-    public async get(req: PipRequest, res: Response): Promise<void> {
-        const i18n = req.i18n.getDataByLanguage(req.lng)['create-user-communication-venue'];
-        res.render(
+export default class CreateUserCommunicationVenueController extends UserCommunicationSelectionController {
+    constructor() {
+        super(
             'system-admin/create-user-communication-venue',
-            await userCommunicationManagementService.getVenueViewData(req, i18n)
+            'create-user-communication-venue',
+            'venues',
+            '/create-user-communication-summary',
+            true
         );
-    }
-
-    public async post(req: PipRequest, res: Response): Promise<void> {
-        const i18n = req.i18n.getDataByLanguage(req.lng)['create-user-communication-venue'];
-        const venues = userCommunicationManagementService.getSelectedValues(req.body, 'venues');
-
-        if (venues.length === 0) {
-            res.render('system-admin/create-user-communication-venue', {
-                ...(await userCommunicationManagementService.getVenueViewData(req, i18n)),
-                displayError: true,
-            });
-        } else {
-            userCommunicationManagementService.updateFormDataCookie(req, res, 'venues', venues);
-            res.redirect('/create-user-communication-summary');
-        }
     }
 }

@@ -48,18 +48,7 @@ export default class EditUserCommunicationController {
                 userCommunicationId,
             };
             res.cookie('formCookie', JSON.stringify(formCookie), { secure: true, httpOnly: true });
-
-            if (formData.typeOfCommunication === 'JURISDICTION') {
-                res.redirect('/edit-user-communication-jurisdiction');
-            } else if (formData.typeOfCommunication === 'USER_ROLE') {
-                res.redirect('/edit-user-communication-role');
-            } else if (formData.typeOfCommunication === 'USER_PROVENANCE') {
-                res.redirect('/edit-user-communication-provenance');
-            } else if (formData.typeOfCommunication === 'VENUE') {
-                res.redirect('/edit-user-communication-venue');
-            } else {
-                res.redirect('/edit-user-communication-summary');
-            }
+            res.redirect(userCommunicationManagementService.getRedirectUrl(formData.typeOfCommunication, true));
         } else {
             res.render('error', req.i18n.getDataByLanguage(req.lng).error);
         }

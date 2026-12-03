@@ -1,30 +1,12 @@
-import { PipRequest } from 'models/request/PipRequest';
-import { Response } from 'express';
-import { UserCommunicationManagementService } from '../../service/UserCommunicationManagementService';
+import UserCommunicationSelectionController from './UserCommunicationSelectionController';
 
-const userCommunicationManagementService = new UserCommunicationManagementService();
-
-export default class CreateUserCommunicationRoleController {
-    public get(req: PipRequest, res: Response): void {
-        const i18n = req.i18n.getDataByLanguage(req.lng)['create-user-communication-role'];
-        res.render(
+export default class CreateUserCommunicationRoleController extends UserCommunicationSelectionController {
+    constructor() {
+        super(
             'system-admin/create-user-communication-role',
-            userCommunicationManagementService.getSelectionViewData(req, i18n, 'userRoles')
+            'create-user-communication-role',
+            'userRoles',
+            '/create-user-communication-summary'
         );
-    }
-
-    public post(req: PipRequest, res: Response): void {
-        const i18n = req.i18n.getDataByLanguage(req.lng)['create-user-communication-role'];
-        const userRoles = userCommunicationManagementService.getSelectedValues(req.body, 'userRoles');
-
-        if (userRoles.length === 0) {
-            res.render('system-admin/create-user-communication-role', {
-                ...userCommunicationManagementService.getSelectionViewData(req, i18n, 'userRoles'),
-                displayError: true,
-            });
-        } else {
-            userCommunicationManagementService.updateFormDataCookie(req, res, 'userRoles', userRoles);
-            res.redirect('/create-user-communication-summary');
-        }
     }
 }

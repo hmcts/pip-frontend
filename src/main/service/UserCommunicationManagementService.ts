@@ -375,4 +375,20 @@ export class UserCommunicationManagementService {
         }
         return [];
     }
+
+    public getRedirectUrl(typeOfCommunication: string, isEdit: boolean): string {
+        const prefix = isEdit ? '/edit-user-communication' : '/create-user-communication';
+        switch (typeOfCommunication) {
+            case 'JURISDICTION':
+                return `${prefix}-jurisdiction`;
+            case 'USER_ROLE':
+                return `${prefix}-role`;
+            case 'USER_PROVENANCE':
+                return `${prefix}-provenance`;
+            case 'VENUE':
+                return `${prefix}-venue`;
+            default:
+                return `${prefix}-summary`;
+        }
+    }
 }
