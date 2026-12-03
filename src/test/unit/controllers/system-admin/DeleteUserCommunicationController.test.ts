@@ -54,7 +54,10 @@ describe('Delete user communication controller', () => {
                 .stub(UserCommunicationManagementService.prototype, 'buildDeleteViewData')
                 .resolves({ viewData: 'test' });
 
-            responseMock.expects('render').once().withArgs('system-admin/delete-user-communication', { viewData: 'test' });
+            responseMock
+                .expects('render')
+                .once()
+                .withArgs('system-admin/delete-user-communication', { viewData: 'test' });
 
             await deleteUserCommunicationController.get(request, response);
             expect(buildViewDataStub.calledWith(formData, 'en', i18n['delete-user-communication'])).to.be.true;
@@ -179,8 +182,8 @@ describe('Delete user communication controller', () => {
                 .withArgs('system-admin/delete-user-communication', { viewData: 'test venue error' });
 
             await deleteUserCommunicationController.post(request, response);
-            expect(buildViewDataStub.calledWith(venueCommunication, 'en', i18n['delete-user-communication'], true)).to.be
-                .true;
+            expect(buildViewDataStub.calledWith(venueCommunication, 'en', i18n['delete-user-communication'], true)).to
+                .be.true;
             responseMock.verify();
         });
 
@@ -203,8 +206,8 @@ describe('Delete user communication controller', () => {
                 .withArgs('system-admin/delete-user-communication', { viewData: 'test venue error' });
 
             await deleteUserCommunicationController.post(request, response);
-            expect(buildViewDataStub.calledWith(venueCommunication, 'en', i18n['delete-user-communication'], true)).to.be
-                .true;
+            expect(buildViewDataStub.calledWith(venueCommunication, 'en', i18n['delete-user-communication'], true)).to
+                .be.true;
             responseMock.verify();
         });
 
