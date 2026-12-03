@@ -1,16 +1,11 @@
 import { PipRequest } from 'models/request/PipRequest';
 import { Response } from 'express';
-import { cloneDeep } from 'lodash';
 import { UserCommunicationManagementService } from '../../service/UserCommunicationManagementService';
-import { UserManagementService } from '../../service/UserManagementService';
-import { LocationService } from '../../service/LocationService';
 
 /**
  * Controller for Delete user communication page
  */
 const userCommunicationManagementService = new UserCommunicationManagementService();
-const userManagementService = new UserManagementService();
-const locationService = new LocationService();
 
 export default class DeleteUserCommunicationController {
     public async get(req: PipRequest, res: Response): Promise<void> {
@@ -23,28 +18,10 @@ export default class DeleteUserCommunicationController {
             );
             if (Object.keys(formData).length > 0) {
                 const i18n = req.i18n.getDataByLanguage(req.lng)['delete-user-communication'];
-
-                const venueMap = {};
-                if (formData.typeOfCommunication === 'VENUE') {
-                    const venues = await locationService.fetchAllLocations(req.lng);
-                    venues.forEach(v => {
-                        venueMap[v.locationId] = v.name;
-                    });
-                }
-
-                res.render('system-admin/delete-user-communication', {
-                    ...cloneDeep(i18n),
-                    header: userCommunicationManagementService.getTableHeaders().slice(0, 3),
-                    userCommunicationData: userCommunicationManagementService
-                        .fetchUserCommunicationSummary(formData, req.lng, i18n['typeOfCommunicationValues'], {
-                            roles: i18n['roles'],
-                            provenances: i18n['provenances'],
-                            venues: venueMap,
-                        })
-                        .map(row => row.slice(0, 3)),
-                    userCommunicationId,
-                    displayError: false,
-                });
+                res.render(
+                    'system-admin/delete-user-communication',
+                    await userCommunicationManagementService.buildDeleteViewData(formData, req.lng, i18n)
+                );
                 return;
             }
         }
@@ -74,39 +51,12 @@ export default class DeleteUserCommunicationController {
                     req.user['userId']
                 );
                 if (response) {
-                    await userManagementService.auditAction(
-                        req.user,
-                        'USER_COMMUNICATION_DELETE',
-                        `User communication deleted for: ${userCommunication.typeOfCommunication}`
-                    );
                     res.redirect('/delete-user-communication-success');
                 } else {
-                    const venueMap = {};
-                    if (userCommunication.typeOfCommunication === 'VENUE') {
-                        const venues = await locationService.fetchAllLocations(req.lng);
-                        venues.forEach(v => {
-                            venueMap[v.locationId] = v.name;
-                        });
-                    }
-
-                    res.render('system-admin/delete-user-communication', {
-                        ...cloneDeep(i18n),
-                        header: userCommunicationManagementService.getTableHeaders().slice(0, 3),
-                        userCommunicationData: userCommunicationManagementService
-                            .fetchUserCommunicationSummary(
-                                userCommunication,
-                                req.lng,
-                                i18n['typeOfCommunicationValues'],
-                                {
-                                    roles: i18n['roles'],
-                                    provenances: i18n['provenances'],
-                                    venues: venueMap,
-                                }
-                            )
-                            .map(row => row.slice(0, 3)),
-                        userCommunicationId,
-                        displayError: true,
-                    });
+                    res.render(
+                        'system-admin/delete-user-communication',
+                        await userCommunicationManagementService.buildDeleteViewData(userCommunication, req.lng, i18n, true)
+                    );
                 }
                 break;
             }
@@ -115,26 +65,10 @@ export default class DeleteUserCommunicationController {
                 break;
             }
             default: {
-                const venueMap = {};
-                if (userCommunication.typeOfCommunication === 'VENUE') {
-                    const venues = await locationService.fetchAllLocations(req.lng);
-                    venues.forEach(v => {
-                        venueMap[v.locationId] = v.name;
-                    });
-                }
-                res.render('system-admin/delete-user-communication', {
-                    ...cloneDeep(i18n),
-                    header: userCommunicationManagementService.getTableHeaders().slice(0, 3),
-                    userCommunicationData: userCommunicationManagementService
-                        .fetchUserCommunicationSummary(userCommunication, req.lng, i18n['typeOfCommunicationValues'], {
-                            roles: i18n['roles'],
-                            provenances: i18n['provenances'],
-                            venues: venueMap,
-                        })
-                        .map(row => row.slice(0, 3)),
-                    userCommunicationId,
-                    displayError: true,
-                });
+                res.render(
+                    'system-admin/delete-user-communication',
+                    await userCommunicationManagementService.buildDeleteViewData(userCommunication, req.lng, i18n, true)
+                );
             }
         }
     }

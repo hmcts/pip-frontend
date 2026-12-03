@@ -3,8 +3,6 @@ import { mockRequest } from '../../mocks/mockRequest';
 import sinon from 'sinon';
 import EditUserCommunicationSummaryController from '../../../../main/controllers/system-admin/EditUserCommunicationSummaryController';
 import { UserCommunicationManagementService } from '../../../../main/service/UserCommunicationManagementService';
-import { UserManagementService } from '../../../../main/service/UserManagementService';
-import { LocationService } from '../../../../main/service/LocationService';
 import { expect } from 'chai';
 
 const editUserCommunicationSummaryController = new EditUserCommunicationSummaryController();
@@ -48,62 +46,17 @@ describe('Edit user communication summary controller', () => {
             request.cookies = { formCookie: JSON.stringify({ bannerMessage: 'test', userCommunicationId: '123' }) };
             const responseMock = sinon.mock(response);
 
-            sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['header1']);
-            const fetchSummaryStub = sinon
-                .stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary')
-                .returns([['data1']]);
+            const getSummaryStub = sinon
+                .stub(UserCommunicationManagementService.prototype, 'getSummaryViewData')
+                .resolves({ viewData: 'test' });
 
             responseMock
                 .expects('render')
                 .once()
-                .withArgs('system-admin/edit-user-communication-summary', sinon.match.has('header', ['header1']));
+                .withArgs('system-admin/edit-user-communication-summary', { viewData: 'test' });
 
             await editUserCommunicationSummaryController.get(request, response);
-            expect(
-                fetchSummaryStub.calledWith(
-                    sinon.match.any,
-                    'en',
-                    i18n['edit-user-communication-summary'].typeOfCommunicationValues,
-                    sinon.match.has('roles', i18n['edit-user-communication-summary'].roles)
-                )
-            ).to.be.true;
-            responseMock.verify();
-        });
-
-        it('should render the edit user communication summary page for VENUE', async () => {
-            request.cookies = {
-                formCookie: JSON.stringify({
-                    bannerMessage: 'test',
-                    userCommunicationId: '123',
-                    typeOfCommunication: 'VENUE',
-                    venues: ['1'],
-                }),
-            };
-            const responseMock = sinon.mock(response);
-
-            sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['header1']);
-            const fetchAllLocationsStub = sinon
-                .stub(LocationService.prototype, 'fetchAllLocations')
-                .resolves([{ locationId: 1, name: 'Venue 1' } as any]);
-            const fetchSummaryStub = sinon
-                .stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary')
-                .returns([['data1']]);
-
-            responseMock
-                .expects('render')
-                .once()
-                .withArgs('system-admin/edit-user-communication-summary', sinon.match.has('header', ['header1']));
-
-            await editUserCommunicationSummaryController.get(request, response);
-            expect(fetchAllLocationsStub.calledOnce).to.be.true;
-            expect(
-                fetchSummaryStub.calledWith(
-                    sinon.match.any,
-                    'en',
-                    i18n['edit-user-communication-summary'].typeOfCommunicationValues,
-                    sinon.match.has('venues', { '1': 'Venue 1' })
-                )
-            ).to.be.true;
+            expect(getSummaryStub.calledWith(sinon.match.any, i18n['edit-user-communication-summary'])).to.be.true;
             responseMock.verify();
         });
     });
@@ -118,7 +71,6 @@ describe('Edit user communication summary controller', () => {
             const updateStub = sinon
                 .stub(UserCommunicationManagementService.prototype, 'updateUserCommunication')
                 .resolves(true);
-            sinon.stub(UserManagementService.prototype, 'auditAction').resolves();
 
             responseMock.expects('redirect').once().withArgs('/edit-user-communication-success');
 
@@ -135,25 +87,17 @@ describe('Edit user communication summary controller', () => {
             const responseMock = sinon.mock(response);
 
             sinon.stub(UserCommunicationManagementService.prototype, 'updateUserCommunication').resolves(false);
-            sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['header1']);
-            const fetchSummaryStub = sinon
-                .stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary')
-                .returns([['data1']]);
+            const getSummaryStub = sinon
+                .stub(UserCommunicationManagementService.prototype, 'getSummaryViewData')
+                .resolves({ viewData: 'test error' });
 
             responseMock
                 .expects('render')
                 .once()
-                .withArgs('system-admin/edit-user-communication-summary', sinon.match.has('displayError', true));
+                .withArgs('system-admin/edit-user-communication-summary', { viewData: 'test error' });
 
             await editUserCommunicationSummaryController.post(request, response);
-            expect(
-                fetchSummaryStub.calledWith(
-                    sinon.match.any,
-                    'en',
-                    i18n['edit-user-communication-summary'].typeOfCommunicationValues,
-                    sinon.match.has('roles', i18n['edit-user-communication-summary'].roles)
-                )
-            ).to.be.true;
+            expect(getSummaryStub.calledWith(sinon.match.any, i18n['edit-user-communication-summary'], true)).to.be.true;
             responseMock.verify();
         });
 
@@ -168,29 +112,17 @@ describe('Edit user communication summary controller', () => {
             const responseMock = sinon.mock(response);
 
             sinon.stub(UserCommunicationManagementService.prototype, 'updateUserCommunication').resolves(false);
-            sinon.stub(UserCommunicationManagementService.prototype, 'getTableHeaders').returns(['header1']);
-            const fetchAllLocationsStub = sinon
-                .stub(LocationService.prototype, 'fetchAllLocations')
-                .resolves([{ locationId: 1, name: 'Venue 1' } as any]);
-            const fetchSummaryStub = sinon
-                .stub(UserCommunicationManagementService.prototype, 'fetchUserCommunicationSummary')
-                .returns([['data1']]);
+            const getSummaryStub = sinon
+                .stub(UserCommunicationManagementService.prototype, 'getSummaryViewData')
+                .resolves({ viewData: 'test venue error' });
 
             responseMock
                 .expects('render')
                 .once()
-                .withArgs('system-admin/edit-user-communication-summary', sinon.match.has('displayError', true));
+                .withArgs('system-admin/edit-user-communication-summary', { viewData: 'test venue error' });
 
             await editUserCommunicationSummaryController.post(request, response);
-            expect(fetchAllLocationsStub.calledOnce).to.be.true;
-            expect(
-                fetchSummaryStub.calledWith(
-                    sinon.match.any,
-                    'en',
-                    i18n['edit-user-communication-summary'].typeOfCommunicationValues,
-                    sinon.match.has('venues', { '1': 'Venue 1' })
-                )
-            ).to.be.true;
+            expect(getSummaryStub.calledWith(sinon.match.any, i18n['edit-user-communication-summary'], true)).to.be.true;
             responseMock.verify();
         });
 

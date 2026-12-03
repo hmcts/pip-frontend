@@ -293,6 +293,38 @@ export class UserCommunicationManagementService {
         };
     }
 
+    public async buildDeleteViewData(
+        userCommunication: any,
+        language: string,
+        i18n: any,
+        displayError = false
+    ): Promise<any> {
+        const venueMap = {};
+        if (userCommunication.typeOfCommunication === 'VENUE') {
+            const venues = await locationService.fetchAllLocations(language);
+            venues.forEach(v => {
+                venueMap[v.locationId] = v.name;
+            });
+        }
+
+        return {
+            ...cloneDeep(i18n),
+            header: this.getTableHeaders().slice(0, 3),
+            userCommunicationData: this.fetchUserCommunicationSummary(
+                userCommunication,
+                language,
+                i18n['typeOfCommunicationValues'],
+                {
+                    roles: i18n['roles'],
+                    provenances: i18n['provenances'],
+                    venues: venueMap,
+                }
+            ).map(row => row.slice(0, 3)),
+            userCommunicationId: userCommunication.userCommunicationId,
+            displayError,
+        };
+    }
+
     public getJurisdictionViewData(req: PipRequest, i18n: any): any {
         return this.getSelectionViewData(req, i18n, 'subJurisdictions', this.getJurisdictionAdditionalData(req));
     }

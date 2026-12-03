@@ -1,13 +1,11 @@
 import { PipRequest } from 'models/request/PipRequest';
 import { Response } from 'express';
 import { UserCommunicationManagementService } from '../../service/UserCommunicationManagementService';
-import { UserManagementService } from '../../service/UserManagementService';
 
 /**
  * Controller for edit user communication summary page
  */
 const userCommunicationManagementService = new UserCommunicationManagementService();
-const userManagementService = new UserManagementService();
 
 export default class EditUserCommunicationSummaryController {
     public async get(req: PipRequest, res: Response): Promise<void> {
@@ -34,11 +32,6 @@ export default class EditUserCommunicationSummaryController {
         );
 
         if (response) {
-            await userManagementService.auditAction(
-                req.user,
-                'USER_COMMUNICATION_UPDATE',
-                `User communication updated for: ${formData.typeOfCommunication}`
-            );
             res.redirect('/edit-user-communication-success');
         } else {
             const i18n = req.i18n.getDataByLanguage(req.lng)['edit-user-communication-summary'];
