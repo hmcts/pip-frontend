@@ -15881,6 +15881,7 @@ __metadata:
     playwright-core: "npm:1.63.0"
     postcss: "npm:^8.5.23"
     prettier: "npm:^3.9.6"
+    puppeteer: "npm:24.43.1"
     redis: "npm:^6.2.1"
     redis-mock: "npm:^0.56.3"
     require-directory: "npm:^2.1.1"
@@ -15950,7 +15951,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"puppeteer@npm:^24.37.5":
+"puppeteer@npm:24.43.1, puppeteer@npm:^24.37.5":
   version: 24.43.1
   resolution: "puppeteer@npm:24.43.1"
   dependencies:
