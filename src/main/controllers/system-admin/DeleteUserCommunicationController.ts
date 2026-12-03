@@ -55,7 +55,12 @@ export default class DeleteUserCommunicationController {
                 } else {
                     res.render(
                         'system-admin/delete-user-communication',
-                        await userCommunicationManagementService.buildDeleteViewData(userCommunication, req.lng, i18n, true)
+                        await userCommunicationManagementService.buildDeleteViewData(
+                            userCommunication,
+                            req.lng,
+                            i18n,
+                            true
+                        )
                     );
                 }
                 break;

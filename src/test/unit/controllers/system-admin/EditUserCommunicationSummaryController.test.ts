@@ -97,7 +97,8 @@ describe('Edit user communication summary controller', () => {
                 .withArgs('system-admin/edit-user-communication-summary', { viewData: 'test error' });
 
             await editUserCommunicationSummaryController.post(request, response);
-            expect(getSummaryStub.calledWith(sinon.match.any, i18n['edit-user-communication-summary'], true)).to.be.true;
+            expect(getSummaryStub.calledWith(sinon.match.any, i18n['edit-user-communication-summary'], true)).to.be
+                .true;
             responseMock.verify();
         });
 
@@ -122,7 +123,8 @@ describe('Edit user communication summary controller', () => {
                 .withArgs('system-admin/edit-user-communication-summary', { viewData: 'test venue error' });
 
             await editUserCommunicationSummaryController.post(request, response);
-            expect(getSummaryStub.calledWith(sinon.match.any, i18n['edit-user-communication-summary'], true)).to.be.true;
+            expect(getSummaryStub.calledWith(sinon.match.any, i18n['edit-user-communication-summary'], true)).to.be
+                .true;
             responseMock.verify();
         });
 
