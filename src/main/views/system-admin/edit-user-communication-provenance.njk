@@ -26,38 +26,20 @@
     <h1 class="govuk-heading-l">{{ heading }}</h1>
 
     <form method="post">
+        {% set provenanceItems = [] %}
+        {% for provenanceValue, provenanceText in provenances %}
+            {% set _ = provenanceItems.push({
+                value: provenanceValue,
+                text: provenanceText,
+                checked: userProvenances.includes(provenanceValue)
+            }) %}
+        {% endfor %}
+
         {{ govukCheckboxes({
             idPrefix: "userProvenances",
             name: "userProvenances",
             classes: "govuk-checkboxes--small",
-            fieldset: {
-                legend: {
-                    text: provenanceLabel,
-                    classes: "govuk-fieldset__legend--m"
-                }
-            },
-            items: [
-                {
-                    value: "B2C",
-                    text: "B2C",
-                    checked: userProvenances.includes("B2C")
-                },
-                {
-                    value: "CFT_IDAM",
-                    text: "CFT IDAM",
-                    checked: userProvenances.includes("CFT_IDAM")
-                },
-                {
-                    value: "CRIME_IDAM",
-                    text: "Crime IDAM",
-                    checked: userProvenances.includes("CRIME_IDAM")
-                },
-                {
-                    value: "SSO",
-                    text: "SSO",
-                    checked: userProvenances.includes("SSO")
-                }
-            ]
+            items: provenanceItems
         }) }}
 
         {{ submitButton(continueButton) }}
