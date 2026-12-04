@@ -1,0 +1,26 @@
+{
+    "title": "User Communication Management - View, create and update communication banners - Court and Tribunal Hearings - GOV.UK",
+    "heading": "User Communication Management",
+    "addNewCommunication": "Add new communication",
+    "problemHeading": "There is a problem",
+    "problemText": "No user communications could be found.",
+    "typeOfCommunicationValues": {
+        "ALL_USERS": "All users",
+        "JURISDICTION": "Jurisdiction",
+        "USER_ROLE": "User role",
+        "USER_PROVENANCE": "User provenance",
+        "VENUE": "Venue"
+    },
+    "roles": {
+        "INTERNAL_ADMIN_CTSC": "CTSC Admin",
+        "INTERNAL_ADMIN_LOCAL": "Local Admin",
+        "SYSTEM_ADMIN": "System Admin",
+        "VERIFIED": "Verified"
+    },
+    "provenances": {
+        "B2C": "B2C",
+        "CFT_IDAM": "CFT IDAM",
+        "CRIME_IDAM": "Crime IDAM",
+        "SSO": "SSO"
+    }
+}

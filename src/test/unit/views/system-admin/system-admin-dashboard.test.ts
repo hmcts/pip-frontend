@@ -42,7 +42,7 @@ describe('System Admin Dashboard page', () => {
 
     it('should display 11 card options', () => {
         const cardComponents = htmlRes.getElementsByClassName('account-card');
-        expect(cardComponents.length).equal(11);
+        expect(cardComponents.length).equal(12);
     });
 
     it('blob Explorer card should have correct content and links', () => {

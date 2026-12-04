@@ -1,0 +1,51 @@
+{% from "../macros/common-components.njk" import goBack, submitButton, backButtonHistory %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+
+{% extends "../template.njk" %}
+{% block pageTitle %}
+    {{ title }}
+{% endblock %}
+{% block beforeContent %}
+    {{ super() }}
+    {{ goBack(cspNonce = cspNonce) }}
+{% endblock %}
+{% block content %}
+    {% if displayError %}
+        {{ govukErrorSummary({
+            titleText: error.title,
+            errorList: [
+                {
+                    text: error.message,
+                    href: "#userProvenances"
+                }
+            ]
+        }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <form method="post">
+        {% set provenanceItems = [] %}
+        {% for provenanceValue, provenanceText in provenances %}
+            {% set _ = provenanceItems.push({
+                value: provenanceValue,
+                text: provenanceText,
+                checked: userProvenances.includes(provenanceValue)
+            }) %}
+        {% endfor %}
+
+        {{ govukCheckboxes({
+            idPrefix: "userProvenances",
+            name: "userProvenances",
+            classes: "govuk-checkboxes--small",
+            items: provenanceItems
+        }) }}
+
+        {{ submitButton(continueButton) }}
+    </form>
+{% endblock %}
+{% block bodyEnd %}
+    {{ super() }}
+    {{ backButtonHistory(cspNonce) }}
+{% endblock %}

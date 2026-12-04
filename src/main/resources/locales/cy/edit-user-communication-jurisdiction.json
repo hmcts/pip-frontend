@@ -1,0 +1,14 @@
+{
+    "title": "Edit user communication - Selected Jurisdiction - Court and Tribunal Hearings - GOV.UK",
+    "heading": "Selected Jurisdiction",
+    "jurisdictionLabel": "Awdurdodaeth",
+    "civilLabel": "Math o llys sifil",
+    "familyLabel": "Math o llys teulu",
+    "crimeLabel": "Math o llys troseddol",
+    "tribunalLabel": "Math o dribiwnlys",
+    "continueButton": "Parhau",
+    "error": {
+        "title": "Mae yna broblem",
+        "message": "Dewiswch o leiaf un awdurdodaeth neu is-awdurdodaeth"
+    }
+}
