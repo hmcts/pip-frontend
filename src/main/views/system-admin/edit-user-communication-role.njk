@@ -26,38 +26,20 @@
     <h1 class="govuk-heading-l">{{ heading }}</h1>
 
     <form method="post">
+        {% set roleItems = [] %}
+        {% for roleValue, roleText in roles %}
+            {% set _ = roleItems.push({
+                value: roleValue,
+                text: roleText,
+                checked: userRoles.includes(roleValue)
+            }) %}
+        {% endfor %}
+
         {{ govukCheckboxes({
             idPrefix: "userRoles",
             name: "userRoles",
             classes: "govuk-checkboxes--small",
-            fieldset: {
-                legend: {
-                    text: roleLabel,
-                    classes: "govuk-fieldset__legend--m"
-                }
-            },
-            items: [
-                {
-                    value: "CTSC_ADMIN",
-                    text: "CTSC Admin",
-                    checked: userRoles.includes("CTSC_ADMIN")
-                },
-                {
-                    value: "LOCAL_ADMIN",
-                    text: "Local Admin",
-                    checked: userRoles.includes("LOCAL_ADMIN")
-                },
-                {
-                    value: "SYSTEM_ADMIN",
-                    text: "System Admin",
-                    checked: userRoles.includes("SYSTEM_ADMIN")
-                },
-                {
-                    value: "VERIFIED",
-                    text: "Verified",
-                    checked: userRoles.includes("VERIFIED")
-                }
-            ]
+            items: roleItems
         }) }}
 
         {{ submitButton(continueButton) }}
