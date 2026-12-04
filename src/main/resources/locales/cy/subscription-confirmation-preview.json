@@ -26,6 +26,5 @@
     "buttonText_change": "Newid",
     "noListTypeSelected_error": "Dewiswch fath o restr i barhau",
     "selectListType_text": "Dewis Mathau o Restri",
-    "selectListType_link": "/subscription-add-list",
-    "listVersion_information": "Bydd y newid fersiwn hwn yn effeithio ar yr iaith a ddewiswyd yn flaenorol ar gyfer yr holl tanysgrifiadau presennol."
+    "selectListType_link": "/subscription-add-list"
 }

@@ -9,5 +9,6 @@
     "error": {
         "noSelection": "Please select version of the list type to continue",
         "title": "There is a problem"
-    }
+    },
+    "listVersion_information": "This version change will affect the previously selected language for all existing subscriptions."
 }

@@ -8,5 +8,6 @@
     "error": {
         "noSelection": "Dewiswch fersiwn math o restr i barhau",
         "title": "Mae yna broblem"
-    }
+    },
+    "listVersion_information": "Bydd y newid fersiwn hwn yn effeithio ar yr iaith a ddewiswyd yn flaenorol ar gyfer yr holl tanysgrifiadau presennol."
 }
