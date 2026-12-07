@@ -6,7 +6,7 @@ export = function () {
     return actor({
         loginAsSsoSystemAdmin: function () {
             this.usePlaywrightTo('Go to SSO login', async ({ page }) => {
-                page.goto(testConfig.TEST_URL + '/admin-dashboard');
+                await page.goto(testConfig.TEST_URL + '/admin-dashboard');
             });
             this.waitForText('Sign in');
             this.fillField('loginfmt', secret(testConfig.SSO_TEST_SYSTEM_ADMIN_USER));
@@ -19,7 +19,7 @@ export = function () {
 
         loginAsSsoAdminCtsc: function () {
             this.usePlaywrightTo('Go to SSO login', async ({ page }) => {
-                page.goto(testConfig.TEST_URL + '/admin-dashboard');
+                await page.goto(testConfig.TEST_URL + '/admin-dashboard');
             });
             this.waitForText('Sign in');
             this.fillField('loginfmt', secret(testConfig.SSO_TEST_ADMIN_CTSC_USER));
@@ -32,7 +32,7 @@ export = function () {
 
         loginAsSsoAdminLocal: function () {
             this.usePlaywrightTo('Go to SSO login', async ({ page }) => {
-                page.goto(testConfig.TEST_URL + '/admin-dashboard');
+                await page.goto(testConfig.TEST_URL + '/admin-dashboard');
             });
             this.waitForText('Sign in');
             this.fillField('loginfmt', secret(testConfig.SSO_TEST_ADMIN_LOCAL_USER));
@@ -45,7 +45,7 @@ export = function () {
 
         loginAsNoRoleSsoUser: function () {
             this.usePlaywrightTo('Go to SSO login', async ({ page }) => {
-                page.goto(testConfig.TEST_URL + '/admin-dashboard');
+                await page.goto(testConfig.TEST_URL + '/admin-dashboard');
             });
             this.waitForText('Sign in');
             this.fillField('loginfmt', secret(testConfig.SSO_TEST_NO_ROLES_USER));
@@ -57,7 +57,7 @@ export = function () {
 
         reloginAsSsoSystemAdmin: function () {
             this.usePlaywrightTo('Go to SSO login', async ({ page }) => {
-                page.goto(testConfig.TEST_URL + '/admin-dashboard');
+                await page.goto(testConfig.TEST_URL + '/admin-dashboard');
             });
             this.waitForText('Pick an account');
             this.click('Use another account');
@@ -71,7 +71,7 @@ export = function () {
 
         loginAsMediaUser: function () {
             this.usePlaywrightTo('Go to media login', async ({ page }) => {
-                page.goto(testConfig.TEST_URL + '/sign-in');
+                await page.goto(testConfig.TEST_URL + '/sign-in');
             });
             this.waitForText('With a Court and tribunal hearings account');
             this.click('With a Court and tribunal hearings account');
@@ -85,7 +85,7 @@ export = function () {
 
         loginTestMediaUser: function (username, password) {
             this.usePlaywrightTo('Go to media login', async ({ page }) => {
-                page.goto(testConfig.TEST_URL + '/sign-in');
+                await page.goto(testConfig.TEST_URL + '/sign-in');
             });
             this.waitForText('With a Court and tribunal hearings account');
             this.click('With a Court and tribunal hearings account');
@@ -96,9 +96,9 @@ export = function () {
             this.click('Sign in');
         },
 
-        doCftIdamLogin: function (username, password) {
+        doCftIdamLogin: async function (username, password) {
             // CLASSIC
-            tryTo(() => {
+            const isClassic = await tryTo(() => {
                 this.waitForText('Sign in');
                 this.waitForElement('#username', 10);
                 this.fillField('#username', username);
@@ -107,43 +107,49 @@ export = function () {
                 this.waitForText('Your account');
             });
             // MODERN
-            tryTo(() => {
-                this.waitForText('Enter your email address');
-                this.waitForElement('#email', 10);
-                this.fillField('#email', username);
-                this.click('Continue');
-                this.waitForElement('#password', 10);
-                this.fillField('#password', password);
-                this.click('Continue');
-                this.waitForText('Your account');
-            });
+            if (!isClassic) {
+                await tryTo(() => {
+                    this.waitForText('Enter your email address');
+                    this.waitForElement('#email', 10);
+                    this.fillField('#email', username);
+                    this.click('Continue');
+                    this.waitForElement('#password', 10);
+                    this.fillField('#password', password);
+                    this.click('Continue');
+                    this.waitForText('Your account');
+                });
+            }
         },
 
-        doCftIdamLoginWelsh: function (username, password) {
+        doCftIdamLoginWelsh: async function (username, password) {
             // CLASSIC (Welsh)
-            tryTo(() => {
+            const isClassic = await tryTo(() => {
                 this.waitForText('Mewngofnodi');
                 this.seeElement('#username');
                 this.fillField('#username', username);
                 this.seeElement('#password');
                 this.fillField('#password', password);
                 this.click('Mewngofnodi');
+                this.waitForText('Eich cyfrif');
             });
             // MODERN (Welsh)
-            tryTo(() => {
-                this.waitForText('Nodwch eich cyfeiriad e-bost i fewngofnodi i’ch cyfrif HMCTS Access');
-                this.seeElement('#email');
-                this.fillField('#email', username);
-                this.click('Parhau');
-                this.seeElement('#password');
-                this.fillField('#password', password);
-                this.click('Parhau');
-            });
+            if (!isClassic) {
+                await tryTo(() => {
+                    this.waitForText('Nodwch eich cyfeiriad e-bost i fewngofnodi i’ch cyfrif HMCTS Access');
+                    this.seeElement('#email');
+                    this.fillField('#email', username);
+                    this.click('Parhau');
+                    this.seeElement('#password');
+                    this.fillField('#password', password);
+                    this.click('Parhau');
+                    this.waitForText('Eich cyfrif');
+                });
+            }
         },
 
         loginAsCftUser: async function () {
             this.usePlaywrightTo('Go to cft login', async ({ page }) => {
-                page.goto(testConfig.TEST_URL + '/sign-in');
+                await page.goto(testConfig.TEST_URL + '/sign-in');
             });
             this.waitForText('With a MyHMCTS account');
             this.click('With a MyHMCTS account');
@@ -153,12 +159,12 @@ export = function () {
 
         loginTestCftUser: async function (username, password) {
             this.usePlaywrightTo('Go to cft login', async ({ page }) => {
-                page.goto(testConfig.TEST_URL + '/sign-in');
+                await page.goto(testConfig.TEST_URL + '/sign-in');
             });
             this.waitForText('With a MyHMCTS account');
             this.click('With a MyHMCTS account');
             this.click('Continue');
-            this.doCftIdamLogin(username, password);
+            await this.doCftIdamLogin(username, password);
         },
 
         loginAsCftUserInWelsh: async function (username, password) {
@@ -169,7 +175,7 @@ export = function () {
             this.click('Cymraeg');
             this.click('Gyda chyfrif MyHMCTS');
             this.click('Parhau');
-            this.doCftIdamLoginWelsh(username, password);
+            await this.doCftIdamLoginWelsh(username, password);
         },
 
         loginAsCrimeUser: function (
@@ -205,9 +211,16 @@ export = function () {
             this.seeInCurrentUrl(`https://www.smartsurvey.co.uk/t/FBSPI22/?pageurl=${page}`);
         },
 
-        logout: function () {
+        logout: async function () {
             this.click('Sign out');
-            this.waitForText('You have been signed out');
+            await tryTo(() => {
+                this.waitForText('Pick an account', 5);
+                const user = testConfig.CFT_USERNAME || testConfig.MEDIA_USER_USERNAME || testConfig.SSO_TEST_SYSTEM_ADMIN_USER;
+                if (user) {
+                    this.click(locate('//div').withText(user as string));
+                }
+            });
+            this.waitForText('You have been signed out', 30);
         },
 
         logoutSsoSystemAdmin: function () {
@@ -238,7 +251,7 @@ export = function () {
 
         requestMediaAccount: function (fullName, email, emplyerName) {
             this.usePlaywrightTo('Go to home page', async ({ page }) => {
-                page.goto(testConfig.TEST_URL + '/');
+                await page.goto(testConfig.TEST_URL + '/');
             });
             this.waitForText('Court and tribunal hearings');
             this.click('Continue');
