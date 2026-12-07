@@ -215,7 +215,8 @@ export = function () {
             this.click('Sign out');
             await tryTo(() => {
                 this.waitForText('Pick an account', 5);
-                const user = testConfig.CFT_USERNAME || testConfig.MEDIA_USER_USERNAME || testConfig.SSO_TEST_SYSTEM_ADMIN_USER;
+                const user =
+                    testConfig.CFT_USERNAME || testConfig.MEDIA_USER_USERNAME || testConfig.SSO_TEST_SYSTEM_ADMIN_USER;
                 if (user) {
                     this.click(locate('//div').withText(user as string));
                 }
