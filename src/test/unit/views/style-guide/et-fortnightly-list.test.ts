@@ -15,7 +15,7 @@ const summaryText = 'govuk-details__text';
 const accordionClass = 'govuk-accordion__section-button';
 const siteAddressClass = 'site-address';
 const courtName = 'Regional Venue South';
-const expectedHeader1 = 'Employment Tribunals Fortnightly List: Bedford';
+const expectedHeader1 = 'Employment Tribunal Advance Hearing List: Bedford';
 const summaryHeadingText = 'Important information';
 
 let htmlRes: Document;

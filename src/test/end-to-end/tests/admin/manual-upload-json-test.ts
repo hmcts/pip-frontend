@@ -191,7 +191,7 @@ Scenario('I as a admin user should see proper error messages related to manual u
     I.fillField('#display-date-to-year', dayAfter.getFullYear());
     const etDailyList = 'invalidEtDailyList.json';
     I.attachFile('#manual-file-upload', './shared/mocks/' + etDailyList);
-    I.selectOption('#listType', 'ET Daily List');
+    I.selectOption('#listType', 'ET Daily Hearing List');
     I.selectOption('#classification', 'Public');
     I.click('Continue');
     I.waitForText('Check upload details');

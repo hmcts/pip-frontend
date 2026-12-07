@@ -132,23 +132,23 @@
         "isNonStrategic": false
     },
     "ET_DAILY_LIST": {
-        "friendlyName": "Employment Tribunals Daily List",
-        "welshFriendlyName": "Rhestr Ddyddiol y Tribiwnlysoedd Cyflogaeth",
-        "shortenedFriendlyName": "ET Daily List",
+        "friendlyName": "Employment Tribunal Daily Hearing List",
+        "welshFriendlyName": "Rhestr Gwrandawiadau Dyddiol y Tribiwnlys Cyflogaeth",
+        "shortenedFriendlyName": "ET Daily Hearing List",
         "url": "et-daily-list",
         "jurisdictionTypes": ["Employment Tribunal"],
         "restrictedProvenances": [],
-        "defaultSensitivity": "",
+        "defaultSensitivity": "PUBLIC",
         "isNonStrategic": false
     },
     "ET_FORTNIGHTLY_PRESS_LIST": {
-        "friendlyName": "Employment Tribunals Fortnightly Press List",
-        "welshFriendlyName": "Rhestr y Wasg Pob Pythefnos y Tribiwnlysoedd Cyflogaeth",
-        "shortenedFriendlyName": "ET Fortnightly List",
+        "friendlyName": "Employment Tribunal Advance Hearing List",
+        "welshFriendlyName": "Rhestr Gwrandawiadau Ymlaen llaw y Tribiwnlys Cyflogaeth",
+        "shortenedFriendlyName": "ET Advance Hearing List",
         "url": "et-fortnightly-list",
         "jurisdictionTypes": ["Employment Tribunal"],
         "restrictedProvenances": [],
-        "defaultSensitivity": "",
+        "defaultSensitivity": "PUBLIC",
         "isNonStrategic": false
     },
     "IAC_DAILY_LIST": {
