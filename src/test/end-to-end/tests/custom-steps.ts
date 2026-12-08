@@ -206,6 +206,24 @@ export = function () {
         },
 
         logout: function () {
+            // TEMPORARY: log the CFT IDAM endSession response (never the token value) to diagnose the sign-out failure
+            this.usePlaywrightTo('Log endSession traffic', async ({ page }) => {
+                page.on('response', r => {
+                    if (r.url().includes('/o/endSession')) {
+                        const u = new URL(r.url());
+                        console.log(
+                            '[endSession]',
+                            r.status(),
+                            'hint:',
+                            u.searchParams.has('id_token_hint'),
+                            'redirect:',
+                            u.searchParams.get('post_logout_redirect_uri'),
+                            'location:',
+                            r.headers()['location']
+                        );
+                    }
+                });
+            });
             this.click('Sign out');
             this.waitForText('You have been signed out');
         },
