@@ -14,9 +14,6 @@ module.exports = tslint.config(
             'jest.*config.js',
             '**/**.min.js',
             'src/main/views/govuk/**',
-            '.cache/**',
-            'functional-output/**',
-            '.yarn/**',
         ],
     },
     eslint.configs.recommended,
@@ -59,11 +56,11 @@ module.exports = tslint.config(
         },
     },
     {
-        files: ['**/**.js', '**/**.jsx', '**/*.cjs'],
+        files: ['**/**.js', '**/**.jsx'],
         ...tslint.configs.disableTypeChecked,
     },
     {
-        files: ['**/*.js', '**/*.jsx', '**/*.cjs'],
+        files: ['**/*.js', '**/*.jsx'],
         languageOptions: {
             ecmaVersion: 2018,
             sourceType: 'module',
