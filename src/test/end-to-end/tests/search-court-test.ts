@@ -5,9 +5,9 @@ Feature('Search for court or tribunal');
 
 const invalidCourtName = 'InvalidCourt';
 
-Scenario('I should be able to view error summary if no results', ({ I }) => {
+Scenario('I should be able to view error summary if no results', async ({ I }) => {
     I.usePlaywrightTo('Go to search page', async ({ page }) => {
-        await page.goto(testConfig.TEST_URL + '/search');
+        page.goto(testConfig.TEST_URL + '/search');
     });
     I.waitForText('What court or tribunal are you interested in?');
     I.fillField('#search-input', invalidCourtName);
@@ -18,9 +18,9 @@ Scenario('I should be able to view error summary if no results', ({ I }) => {
     I.see('There is nothing matching your criteria');
 });
 
-Scenario('I should be able to view error summary in Welsh if no results', ({ I }) => {
+Scenario('I should be able to view error summary in Welsh if no results', async ({ I }) => {
     I.usePlaywrightTo('Go to search page', async ({ page }) => {
-        await page.goto(testConfig.TEST_URL + '/search');
+        page.goto(testConfig.TEST_URL + '/search');
     });
     I.waitForText('What court or tribunal are you interested in?');
     I.click(locate('//a').withText('Cymraeg'));
@@ -39,7 +39,7 @@ Scenario(
     'As a user when I search I should be able to view dynamic court list to present as the first matching focussed results',
     async ({ I }) => {
         I.usePlaywrightTo('Go to search page', async ({ page }) => {
-            await page.goto(testConfig.TEST_URL + '/search');
+            page.goto(testConfig.TEST_URL + '/search');
         });
         I.waitForText('What court or tribunal are you interested in?');
         I.fillField('#search-input', 'Mil');

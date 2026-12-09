@@ -1,6 +1,6 @@
 Feature('Verified user Single Justice Procedure page navigation');
 
-Scenario('I as a verified user should be able to navigate to Single Justice Procedure page', ({ I }) => {
+Scenario('I as a verified user should be able to navigate to Single Justice Procedure page', async ({ I }) => {
     I.loginAsMediaUser();
     I.see('Single Justice Procedure cases');
     I.see(

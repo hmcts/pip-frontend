@@ -2,9 +2,9 @@ import { config as testConfig } from '../../config';
 
 Feature('Banner navigation and links');
 
-Scenario('Unverified user - all banner navigation links should take user to the correct pages', ({ I }) => {
+Scenario('Unverified user - all banner navigation links should take user to the correct pages', async ({ I }) => {
     I.usePlaywrightTo('Go to search page', async ({ page }) => {
-        await page.goto(testConfig.TEST_URL + '/view-option');
+        page.goto(testConfig.TEST_URL + '/view-option');
     });
     I.waitForText('What do you want to do?');
     I.click(locate('//a').withText('Court and tribunal hearings'));
@@ -27,7 +27,7 @@ Scenario('Unverified user - all banner navigation links should take user to the 
     I.waitForText('What do you want to view from Single Justice Procedure?');
 }).tag('@CrossBrowser');
 
-Scenario('Verified user - all banner navigation links should take user to the correct pages', ({ I }) => {
+Scenario('Verified user - all banner navigation links should take user to the correct pages', async ({ I }) => {
     I.loginAsMediaUser();
     I.click(locate('//li').withText('Email subscriptions'));
     I.waitForText('Your email subscriptions');
@@ -36,7 +36,7 @@ Scenario('Verified user - all banner navigation links should take user to the co
     I.logout();
 }).tag('@CrossBrowser');
 
-Scenario('CFT user - all banner navigation links should take user to the correct pages', ({ I }) => {
+Scenario('CFT user - all banner navigation links should take user to the correct pages', async ({ I }) => {
     I.loginAsCftUser();
     I.click(locate('//li').withText('Email subscriptions'));
     I.waitForText('Your email subscriptions');
@@ -45,14 +45,14 @@ Scenario('CFT user - all banner navigation links should take user to the correct
     I.logout();
 }).tag('@CrossBrowser');
 
-Scenario('Admin user - all banner navigation links should take user to the correct pages', ({ I }) => {
+Scenario('Admin user - all banner navigation links should take user to the correct pages', async ({ I }) => {
     I.loginAsSsoAdminLocal();
     I.click(locate('//li').withText('Dashboard'));
     I.waitForText('Your Dashboard');
     I.logoutSsoAdminLocal();
 }).tag('@CrossBrowser');
 
-Scenario('System admin user - all banner navigation links should take user to the correct pages', ({ I }) => {
+Scenario('System admin user - all banner navigation links should take user to the correct pages', async ({ I }) => {
     I.loginAsSsoSystemAdmin();
     I.click(locate('//li').withText('Admin Dashboard'));
     I.waitForText('Your Dashboard');
@@ -61,9 +61,9 @@ Scenario('System admin user - all banner navigation links should take user to th
     I.logoutSsoSystemAdmin();
 }).tag('@CrossBrowser');
 
-Scenario('Home page links should take user to the correct pages', ({ I }) => {
+Scenario('Home page links should take user to the correct pages', async ({ I }) => {
     I.usePlaywrightTo('Go to home page', async ({ page }) => {
-        await page.goto(testConfig.TEST_URL + '/');
+        page.goto(testConfig.TEST_URL + '/');
     });
     I.waitForText('Court and tribunal hearings');
     I.click(locate('//a').withText('sign in'));

@@ -2,7 +2,7 @@ Feature('CFT IdAM user configure list - list type filtering');
 
 Scenario(
     'I as a CFT IdAM user should be able to configure only SJP public list for Single Justice Procedure',
-    ({ I }) => {
+    async ({ I }) => {
         I.loginAsCftUser();
         I.click('#card-subscription-management');
         I.waitForText('Your email subscriptions');
