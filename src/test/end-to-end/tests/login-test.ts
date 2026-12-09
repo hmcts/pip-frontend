@@ -19,13 +19,10 @@ Scenario(
     }
 ).tag('@Nightly');
 
-Scenario(
-    'I as a media user should be able to see proper error message when username or password is wrong',
-    ({ I }) => {
-        I.loginTestMediaUser('email@justice.gov.uk', 'password');
-        I.waitForText('Invalid username or password.');
-    }
-).tag('@Nightly');
+Scenario('I as a media user should be able to see proper error message when username or password is wrong', ({ I }) => {
+    I.loginTestMediaUser('email@justice.gov.uk', 'password');
+    I.waitForText('Invalid username or password.');
+}).tag('@Nightly');
 
 Scenario(
     'I as a media user should be able to see proper error message when username is not a valid email address',
@@ -63,16 +60,13 @@ Scenario('I as a CFT user should be able to sign-in with the valid credentials i
     I.logoutWelsh();
 }).tag('@Nightly');
 
-Scenario(
-    'I as a CFT user should be able to see proper error message when email is invalid in English',
-    ({ I }) => {
-        I.loginTestCftUser(testConfig.CFT_INVALID_USERNAME, testConfig.CFT_INVALID_PASSWORD);
-        I.waitForText(
-            'You have successfully signed into your MyHMCTS account. Unfortunately, ' +
-                'your account role does not allow you to access the verified user part of the Court and tribunal hearings service'
-        );
-    }
-).tag('@Nightly');
+Scenario('I as a CFT user should be able to see proper error message when email is invalid in English', ({ I }) => {
+    I.loginTestCftUser(testConfig.CFT_INVALID_USERNAME, testConfig.CFT_INVALID_PASSWORD);
+    I.waitForText(
+        'You have successfully signed into your MyHMCTS account. Unfortunately, ' +
+            'your account role does not allow you to access the verified user part of the Court and tribunal hearings service'
+    );
+}).tag('@Nightly');
 
 Scenario('I as a CFT user should be able to see proper error message when email is invalid in Welsh', ({ I }) => {
     I.loginAsCftUserInWelsh(testConfig.CFT_INVALID_USERNAME, testConfig.CFT_INVALID_PASSWORD);
@@ -156,13 +150,10 @@ Scenario('I as a Crime user should be able to sign-in with the valid credentials
     I.logoutWelsh();
 }).tag('@Nightly');
 
-Scenario(
-    'I as a Crime user should be able to see proper error message when username or password is wrong',
-    ({ I }) => {
-        I.loginAsCrimeUser('email@justice.gov.uk', 'password');
-        I.waitForText('You did not enter a correct username or password');
-    }
-).tag('@Nightly');
+Scenario('I as a Crime user should be able to see proper error message when username or password is wrong', ({ I }) => {
+    I.loginAsCrimeUser('email@justice.gov.uk', 'password');
+    I.waitForText('You did not enter a correct username or password');
+}).tag('@Nightly');
 
 Scenario('I as a SSO system admin should be able to sign-in with the valid credentials', ({ I }) => {
     I.loginAsSsoSystemAdmin();
