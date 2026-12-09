@@ -25,12 +25,7 @@ describe('User Communication Management Page', () => {
     describe('with results', () => {
         beforeAll(async () => {
             expressRequest['user'] = { roles: 'SYSTEM_ADMIN' };
-            stubFetchData.resolves([
-                [
-                    { text: 'Comm 1' },
-                    { text: 'Role 1' }
-                ]
-            ]);
+            stubFetchData.resolves([[{ text: 'Comm 1' }, { text: 'Role 1' }]]);
 
             await request(app)
                 .get(PAGE_URL)
@@ -76,7 +71,10 @@ describe('User Communication Management Page', () => {
         it('should display no results message', () => {
             const main = htmlRes.getElementsByTagName('main')[0];
             const body = main.getElementsByClassName(bodyClass);
-            expect(body[0].innerHTML).contains('No user communications could be found.', 'Could not find the no results message');
+            expect(body[0].innerHTML).contains(
+                'No user communications could be found.',
+                'Could not find the no results message'
+            );
         });
 
         it('should not display the error summary', () => {
