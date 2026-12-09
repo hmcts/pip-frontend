@@ -103,6 +103,8 @@ if (!process.env.INSECURE) {
     });
 
     accountManagementApi.interceptors.request.use(async (config: InternalAxiosRequestConfig<any>) => {
-        return getBearerToken(accountManagementCacheToken, config) as unknown as Promise<InternalAxiosRequestConfig<any>>;
+        return getBearerToken(accountManagementCacheToken, config) as unknown as Promise<
+            InternalAxiosRequestConfig<any>
+        >;
     });
 }
