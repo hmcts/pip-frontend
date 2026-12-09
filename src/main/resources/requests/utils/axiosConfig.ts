@@ -99,10 +99,10 @@ axiosRetry(dataManagementApi, retryOption);
 
 if (!process.env.INSECURE) {
     dataManagementApi.interceptors.request.use(async (config: InternalAxiosRequestConfig<any>) => {
-        return getBearerToken(dataManagementCacheToken, config) as any;
+        return getBearerToken(dataManagementCacheToken, config) as unknown as Promise<InternalAxiosRequestConfig<any>>;
     });
 
     accountManagementApi.interceptors.request.use(async (config: InternalAxiosRequestConfig<any>) => {
-        return getBearerToken(accountManagementCacheToken, config) as any;
+        return getBearerToken(accountManagementCacheToken, config) as unknown as Promise<InternalAxiosRequestConfig<any>>;
     });
 }
