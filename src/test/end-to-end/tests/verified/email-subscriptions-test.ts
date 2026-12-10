@@ -451,8 +451,8 @@ Scenario(
         I.click('#english');
         I.click('Continue');
         I.waitForText('Confirm your email subscriptions');
-        I.see('Employment Tribunals Daily List');
-        I.click(locate('//tr').withText('Employment Tribunals Daily List').find('a').withText('Remove'));
+        I.see('Employment Tribunal Daily Hearing List');
+        I.click(locate('//tr').withText('Employment Tribunal Daily Hearing List').find('a').withText('Remove'));
         I.waitForText('There is a problem');
         I.see('Please select a list type to continue');
         I.click('Select List Types');
@@ -596,8 +596,8 @@ Scenario('I as a verified user should be able to filter and select which list ty
     I.see('Magistrates Standard List');
     I.see('Single Justice Procedure Public List');
     I.see('Single Justice Procedure Press List');
-    I.see('Employment Tribunals Daily List');
-    I.see('Employment Tribunals Fortnightly Press List');
+    I.see('Employment Tribunal Daily Hearing List');
+    I.see('Employment Tribunal Advance Hearing List');
     I.dontSee('Crown Daily PDDA List');
     I.dontSee('Criminal Injuries Compensation');
     I.dontSee('Care Standards Tribunal');

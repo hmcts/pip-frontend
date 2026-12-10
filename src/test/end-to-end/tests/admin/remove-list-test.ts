@@ -5,7 +5,7 @@ import { config } from '../../../config';
 
 Feature('Admin remove list');
 const listType1 = 'Civil And Family Daily Cause List';
-const listType2 = 'ET Daily List';
+const listType2 = 'ET Daily Hearing List';
 const displayFrom = DateTime.now().toISO({ includeOffset: false });
 const displayTo = DateTime.now().plus({ days: 1 }).toISO({ includeOffset: false });
 
