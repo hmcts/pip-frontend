@@ -44,7 +44,7 @@ export class CrownAdvancePddaListService {
     private formatCaseInformation(fixedDate: any, hearing: any, hearingCase: any): any {
         const caseReference = hearingCase.CaseNumberCaTH;
         const defendantNames = hearingCase.Defendants
-            ? crownPddaListService.formatDefendantName(hearingCase.Defendants)
+            ? this.formatCrownAdvanceDefendantName(hearingCase.Defendants)
             : '';
         const prosecutingAuthority = hearingCase.Prosecution?.ProsecutingAuthority
             ? hearingCase.Prosecution.ProsecutingAuthority
@@ -60,5 +60,15 @@ export class CrownAdvancePddaListService {
             linkedCases: linkedCases,
             listingNotes: listingNotes,
         };
+    }
+
+    private formatCrownAdvanceDefendantName(defendants: any[]): string {
+        return defendants
+            .map(defendant => {
+                const name = crownPddaListService.formatDefendantName([defendant]);
+                return name + (name && defendant.CustodyStatus === 'In custody' ? '*' : '');
+            })
+            .filter(name => name.length > 0)
+            .join(', ');
     }
 }
