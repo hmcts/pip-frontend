@@ -125,9 +125,14 @@ describe('AST Daily List page', () => {
         expect(headerCell[4].innerHTML).equals('Hearing time');
     });
 
+    it('should display Tribunal header', () => {
+        const headerCell = htmlRes.getElementsByClassName(tableHeader);
+        expect(headerCell[5].innerHTML).equals('Tribunal');
+    });
+
     it('should display Additional Information header', () => {
         const headerCell = htmlRes.getElementsByClassName(tableHeader);
-        expect(headerCell[5].innerHTML).equals('Additional information');
+        expect(headerCell[6].innerHTML).equals('Additional information');
     });
 
     it('should display Appellant cell data', () => {
@@ -155,9 +160,14 @@ describe('AST Daily List page', () => {
         expect(cellText[4].innerHTML).equals('10:30am');
     });
 
+    it('should display Tribunal cell data', () => {
+        const cellText = htmlRes.getElementsByClassName(cell);
+        expect(cellText[5].innerHTML).equals('Tribunal A');
+    });
+
     it('should display Additional Information cell data', () => {
         const cellText = htmlRes.getElementsByClassName(cell);
-        expect(cellText[5].innerHTML).equals('This is additional information');
+        expect(cellText[6].innerHTML).equals('This is additional information');
     });
 
     it('should display data source text', () => {
