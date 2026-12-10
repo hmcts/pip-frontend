@@ -15862,7 +15862,7 @@ __metadata:
     stylelint: "npm:^17.16.0"
     stylelint-config-standard: "npm:^40.0.0"
     stylelint-config-standard-scss: "npm:^17.0.0"
-    supertest: "npm:^7.3.2"
+    supertest: "npm:^7.2.2"
     ts-jest: "npm:^29.4.15"
     ts-loader: "npm:^9.6.2"
     ts-node: "npm:^10.9.2"
@@ -17469,7 +17469,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"superagent@npm:^10.4.1":
+"superagent@npm:^10.3.0":
   version: 10.4.2
   resolution: "superagent@npm:10.4.2"
   dependencies:
@@ -17486,14 +17486,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"supertest@npm:^7.3.2":
-  version: 7.3.2
-  resolution: "supertest@npm:7.3.2"
+"supertest@npm:^7.2.2":
+  version: 7.2.2
+  resolution: "supertest@npm:7.2.2"
   dependencies:
     cookie-signature: "npm:^1.2.2"
     methods: "npm:^1.1.2"
-    superagent: "npm:^10.4.1"
-  checksum: 10/5ef2446e621ac57d45c534513ab3de29685d0b3eaa726f8325459a9fcc346607b871a4580fe9a4f28f28e2ffddbb22df2ce9c4d9d066e5d16e226469a2c754df
+    superagent: "npm:^10.3.0"
+  checksum: 10/41b29e005b7f0fec8e062df1e43037d5a29b40c1172331d1b448e8b39ed3cc020d2aac342aad6d6e75c1e07b2f08c32bff6472cd726ab4fc9b3f10969937979d
   languageName: node
   linkType: hard
 
