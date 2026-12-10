@@ -32,6 +32,18 @@ describe('Crown Advance PDDA List service', () => {
             expect(cases[0]['defendantNames']).is.equal('Mr Pete Paul Dan Y');
         });
 
+        it('should add an asterisk after the defendant name when in custody', async () => {
+            const data: Map<string, object[]> = await crownAdvancePddaListService.processPayload(parsedPayload);
+            const cases = data.get('To be allocated');
+            expect(cases[0]['defendantNames']).is.equal('TestMaskedName2*');
+        });
+
+        it('should not add an asterisk after the defendant name when not in custody', async () => {
+            const data: Map<string, object[]> = await crownAdvancePddaListService.processPayload(parsedPayload);
+            const cases = data.get('For Sentence');
+            expect(cases[0]['defendantNames']).to.not.contain('*');
+        });
+
         it('should format fixed date', async () => {
             const data: Map<string, object[]> = await crownAdvancePddaListService.processPayload(parsedPayload);
             const cases = data.get('For Trial');
