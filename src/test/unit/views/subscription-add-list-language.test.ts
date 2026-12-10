@@ -14,6 +14,8 @@ const expectedButtonText = 'Continue';
 const expectedRadioLabel1 = 'English';
 const expectedRadioLabel2 = 'Welsh';
 const expectedRadioLabel3 = 'English and Welsh';
+const expectedListVersionInformation =
+    'This version change will affect the previously selected language for all existing subscriptions.';
 
 app.request['user'] = { roles: 'VERIFIED' };
 
@@ -50,6 +52,11 @@ describe('Subscriptions add list language Page initial load', () => {
     it('should display header', () => {
         const header = htmlRes.getElementsByClassName(headingClass);
         expect(header[0].innerHTML).contains(expectedHeader, 'Could not find the header');
+    });
+
+    it('should display the list version information sentence', () => {
+        const bodyText = htmlRes.getElementsByClassName('govuk-body');
+        expect(bodyText[0].innerHTML).contains(expectedListVersionInformation, 'Could not find the body text');
     });
 
     it('should not display the error message on loading', () => {
