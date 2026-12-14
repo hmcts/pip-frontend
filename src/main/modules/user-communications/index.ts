@@ -4,7 +4,7 @@ import { UserCommunicationService } from '../../service/UserCommunicationService
 const CACHE_TTL_MS = 60_000;
 
 const userCommunicationService = new UserCommunicationService();
-let cache: { expires: number; messages: Promise<{ message: string; welshMessage: string }[]> } | undefined;
+let cache: { expires: number; messages: Promise<any> } | undefined;
 
 export class UserCommunications {
     public enableFor(app: express.Express): void {
@@ -17,15 +17,13 @@ export class UserCommunications {
                 if (!cache || cache.expires < Date.now()) {
                     cache = {
                         expires: Date.now() + CACHE_TTL_MS,
-                        messages: userCommunicationService
-                            .groupCommunicationMessages()
-                            .then(comms => comms.allUsersType),
+                        messages: userCommunicationService.groupCommunicationMessages(),
                     };
                 }
-                res.locals.allUsersComms = await cache.messages;
+                res.locals.userComms = await cache.messages;
             } catch {
                 cache = undefined;
-                res.locals.allUsersComms = [];
+                res.locals.userComms = [];
             }
             next();
         });

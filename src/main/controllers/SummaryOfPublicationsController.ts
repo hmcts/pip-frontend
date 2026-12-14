@@ -3,11 +3,9 @@ import { Response } from 'express';
 import { cloneDeep } from 'lodash';
 import { LocationService } from '../service/LocationService';
 import { PublicationService } from '../service/PublicationService';
-import { UserCommunicationService } from '../service/UserCommunicationService';
 
 const locationService = new LocationService();
 const publicationService = new PublicationService();
-const userCommunicationService = new UserCommunicationService();
 
 export default class SummaryOfPublicationsController {
     public async get(req: PipRequest, res: Response): Promise<void> {
@@ -43,8 +41,6 @@ export default class SummaryOfPublicationsController {
                 }
             });
 
-            const userCommunications = await userCommunicationService.groupCommunicationMessages();
-
             res.render('summary-of-publications', {
                 ...cloneDeep(req.i18n.getDataByLanguage(req.lng)['summary-of-publications']),
                 publications: publicationsWithName,
@@ -53,7 +49,6 @@ export default class SummaryOfPublicationsController {
                 court,
                 noListMessageOverride,
                 cautionMessageOverride,
-                userCommunications,
             });
         } else {
             res.render('error', req.i18n.getDataByLanguage(req.lng).error);

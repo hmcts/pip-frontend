@@ -6,7 +6,6 @@ import fs from 'fs';
 import path from 'path';
 import { LocationService } from '../../../main/service/LocationService';
 import { PublicationService } from '../../../main/service/PublicationService';
-import { UserCommunicationService } from '../../../main/service/UserCommunicationService';
 
 const publicationController = new SummaryOfPublicationsController();
 const i18n = {
@@ -26,16 +25,6 @@ const additionalLocationInfo = {
     welshNoListMessage: 'Welsh no list message',
 };
 
-const mockUserCommunications = {
-    allUsersType: [
-        {
-            message: 'test message',
-            welshMessage: 'Welsh test message',
-        },
-    ],
-};
-
-sinon.stub(UserCommunicationService.prototype, 'groupCommunicationMessages').resolves(mockUserCommunications);
 sinon
     .stub(LocationService.prototype, 'getLocationById')
     .resolves(JSON.parse('{"name":"New Court", "email": "test@test.com", "contactNo": "0123456789"}'));
@@ -78,7 +67,6 @@ describe('Get publications', () => {
             court,
             noListMessageOverride: '',
             cautionMessageOverride: '',
-            userCommunications: mockUserCommunications,
         };
 
         responseMock.expects('render').once().withArgs('summary-of-publications', expectedData);
@@ -109,7 +97,6 @@ describe('Get publications', () => {
             court,
             noListMessageOverride: 'English no list message',
             cautionMessageOverride: 'English caution message',
-            userCommunications: mockUserCommunications,
         };
 
         responseMock.expects('render').once().withArgs('summary-of-publications', expectedData);
@@ -140,7 +127,6 @@ describe('Get publications', () => {
             court,
             noListMessageOverride: 'Welsh no list message',
             cautionMessageOverride: 'Welsh caution message',
-            userCommunications: mockUserCommunications,
         };
 
         responseMock.expects('render').once().withArgs('summary-of-publications', expectedData);

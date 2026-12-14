@@ -12,13 +12,13 @@
 {% endblock %}
 {% block pageBanner %}
     {% set html %}
-        {% if userCommunications.venueType | length %}
-            {% for communication in userCommunications.venueType %}
+        {% if userComms.venueType | length or userComms.jurisdictionType | length %}
+            {% for communication in userComms.venueType %}
                 {% if locationId in communication.venues %}
                     <p class="govuk-body">{{ communication.welshMessage if lng === 'cy' else communication.message | safe }}</p>
                 {% endif %}
             {% endfor %}
-            {% for communication in userCommunications.jurisdictionType %}
+            {% for communication in userComms.jurisdictionType %}
                 {% if court.jurisdictionType | isArrayElementsOverlapped(communication.subJurisdictions) %}
                     <p class="govuk-body">{{ communication.welshMessage if lng === 'cy' else communication.message | safe }}</p>
                 {% endif %}
@@ -26,7 +26,7 @@
         {% endif %}
     {% endset %}
 
-    {{ communicationBanner(lng, allUsersComms, html) }}
+    {{ communicationBanner(lng, userComms, user, commHtml = html, important = important) }}
 {% endblock %}
 {% block content %}
 <div class="parent-box">

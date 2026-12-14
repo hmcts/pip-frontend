@@ -509,5 +509,10 @@ describe('Summary of publications page', () => {
                 'Select list text does not match'
             );
         });
+
+        it('should display the header inside the notification banner in Welsh', () => {
+            const bannerHeader = htmlRes.getElementsByClassName('govuk-notification-banner__title')[0];
+            expect(bannerHeader.innerHTML).contains('Bwysig');
+        });
     });
 });

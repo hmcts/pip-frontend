@@ -158,4 +158,24 @@ describe('Your Account page', () => {
             expect(bannerContent.innerHTML).not.contains(accountVerifiedMessage);
         });
     });
+
+    describe('Welsh version', () => {
+        beforeAll(async () => {
+            app.request['user'] = {
+                roles: 'VERIFIED',
+                userProvenance: 'PI_AAD',
+            };
+
+            await request(app)
+                .get(PAGE_URL + '?lng=cy')
+                .then(res => {
+                    htmlRes = new DOMParser().parseFromString(res.text, 'text/html');
+                });
+        });
+
+        it('should display the header inside the notification banner in Welsh', () => {
+            const bannerHeader = htmlRes.getElementsByClassName('govuk-notification-banner__title')[0];
+            expect(bannerHeader.innerHTML).contains('Bwysig');
+        });
+    });
 });
