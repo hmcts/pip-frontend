@@ -1,0 +1,66 @@
+{% from "../macros/common-components.njk" import goBack, submitButton, backButtonHistory %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/table/macro.njk" import govukTable %}
+
+{% extends "../template.njk" %}
+{% block pageTitle %}
+    {{ title }}
+{% endblock %}
+{% block beforeContent %}
+    {{ super() }}
+    {{ goBack(cspNonce = cspNonce) }}
+{% endblock %}
+{% block content %}
+    {% if displayError %}
+        {{ govukErrorSummary({
+            titleText: error.title,
+            errorList: [
+                {
+                    text: error.message,
+                    href: "#delete-choice"
+                }
+            ]
+        }) }}
+    {% endif %}
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+    <form method="post">
+        <input type="hidden" name="userCommunicationId" value="{{ userCommunicationId }}">
+        {{ govukTable({
+            head: header,
+            rows: userCommunicationData
+        }) }}
+        {{ govukRadios({
+            idPrefix: "delete-choice",
+            name: "delete-choice",
+            items: [
+                {
+                    value: "yes",
+                    text: optionYes
+                },
+                {
+                    value: "no",
+                    text: optionNo
+                }
+            ]
+        }) }}
+        <div class="govuk-button-group">
+            {{ govukButton({
+                text: deleteButton,
+                classes: "govuk-button--warning",
+                id: "delete-button"
+            }) }}
+            {{ govukButton({
+                text: cancelButton,
+                classes: "govuk-button--secondary",
+                href: "/user-communication-management",
+                id: "cancel-delete-communication"
+            }) }}
+        </div>
+    </form>
+{% endblock %}
+{% block bodyEnd %}
+    {{ super() }}
+    {{ backButtonHistory(cspNonce) }}
+{% endblock %}

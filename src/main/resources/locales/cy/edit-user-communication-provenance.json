@@ -1,0 +1,16 @@
+{
+    "title": "Edit user communication - Selected User Provenance - Court and Tribunal Hearings - GOV.UK",
+    "heading": "User provenance",
+    "provenanceLabel": "User provenance",
+    "provenances": {
+        "B2C": "B2C",
+        "CFT_IDAM": "CFT IDAM",
+        "CRIME_IDAM": "Crime IDAM",
+        "SSO": "SSO"
+    },
+    "continueButton": "Parhau",
+    "error": {
+        "title": "Mae yna broblem",
+        "message": "Dewiswch o leiaf un tarddiad defnyddiwr"
+    }
+}

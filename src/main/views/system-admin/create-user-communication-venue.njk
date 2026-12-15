@@ -1,0 +1,70 @@
+{% from "../macros/common-components.njk" import goBack, submitButton, backButtonHistory %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% extends "../template.njk" %}
+{% block pageTitle %}
+    {{ title }}
+{% endblock %}
+{% block beforeContent %}
+    {{ super() }}
+    {{ goBack(cspNonce = cspNonce) }}
+{% endblock %}
+{% block content %}
+    {% if displayError %}
+        {{ govukErrorSummary({
+            titleText: error.title,
+            errorList: [
+                {
+                    text: error.message,
+                    href: "#venues"
+                }
+            ]
+        }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <form method="post">
+        <div id="venues">
+            <table class="govuk-table">
+                <tbody class="govuk-table__body">
+                {% for key, value in alphabetisedList %}
+                    {% if value | length > 0 %}
+                        {% for courtName, courtDetails in value %}
+                            {% if courtDetails.id > 0 %}
+                                <tr class="govuk-table__row">
+                                    {% if first != key %}
+                                        {% set first = key %}
+                                        <th scope="row" class="govuk-table__header">
+                                            <div id="{{ key }}" class="govuk-!-font-size-27">{{ key }}</div>
+                                        </th>
+                                    {% else %}
+                                        <th scope="row" aria-hidden="true" class="govuk-table__header"></th>
+                                    {% endif %}
+                                    <td class="govuk-table__cell">
+                                        <div class="govuk-checkboxes govuk-checkboxes--small">
+                                            <div class="govuk-checkboxes__item">
+                                                <input class="govuk-checkboxes__input" id="venues-{{ courtDetails.id }}" name="venues" type="checkbox" value="{{ courtDetails.id }}" {% if venues.includes(courtDetails.id | string) %} checked {% endif %}>
+                                                <label class="govuk-label govuk-checkboxes__label" for="venues-{{ courtDetails.id }}">
+                                                    {{ courtName }}
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        {% endfor %}
+                        {% set first = '' %}
+                    {% endif %}
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {{ submitButton(continueButton) }}
+    </form>
+{% endblock %}
+{% block bodyEnd %}
+    {{ super() }}
+    {{ backButtonHistory(cspNonce) }}
+{% endblock %}

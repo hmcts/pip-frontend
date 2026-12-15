@@ -1,0 +1,10 @@
+{
+    "title": "Edit user communication - Selected Venue - Court and Tribunal Hearings - GOV.UK",
+    "heading": "Selected Venue",
+    "venueLabel": "Lleoliad",
+    "continueButton": "Parhau",
+    "error": {
+        "title": "Mae yna broblem",
+        "message": "Dewiswch o leiaf un lleoliad"
+    }
+}
