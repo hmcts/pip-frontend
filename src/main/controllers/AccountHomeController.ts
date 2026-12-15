@@ -3,7 +3,7 @@ import { Response } from 'express';
 import { cloneDeep } from 'lodash';
 
 export default class AccountHomeController {
-    public async get(req: PipRequest, res: Response): Promise<void> {
+    public get(req: PipRequest, res: Response): void {
         res.render('account-home', {
             ...cloneDeep(req.i18n.getDataByLanguage(req.lng)['account-home']),
             showVerifiedBanner: req.query.verified as string,
