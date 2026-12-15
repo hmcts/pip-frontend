@@ -42,7 +42,7 @@ export default class UserManagementController {
         }
     }
 
-    public post(req: PipRequest, res: Response): void {
+    public async post(req: PipRequest, res: Response): Promise<void> {
         const filterValues = userManagementService.generateFilterKeyValues(req.body);
         res.redirect(`user-management?${filterValues}`);
     }
