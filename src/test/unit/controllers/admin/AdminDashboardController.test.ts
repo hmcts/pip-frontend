@@ -6,7 +6,6 @@ import { MediaAccountApplicationService } from '../../../../main/service/MediaAc
 
 sinon.stub(MediaAccountApplicationService.prototype, 'getDateOrderedMediaApplications').resolves([]);
 const adminDashboardController = new AdminDashboardController();
-
 describe('Admin Dashboard controller', () => {
     const i18n = {
         'admin-dashboard': {},
