@@ -8,6 +8,7 @@ export default class AccountHomeController {
             ...cloneDeep(req.i18n.getDataByLanguage(req.lng)['account-home']),
             showVerifiedBanner: req.query.verified as string,
             activeVerifiedDashboard: true,
+            user: req.user,
         });
     }
 }

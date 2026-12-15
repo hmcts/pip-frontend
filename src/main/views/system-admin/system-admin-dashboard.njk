@@ -1,5 +1,5 @@
 {% extends "../template.njk" %}
-{% from "../macros/common-components.njk" import goBack %}
+{% from "../macros/common-components.njk" import goBack, communicationBanner %}
 
 {% block pageTitle %}
   {{ title }}
@@ -7,6 +7,9 @@
 {% block beforeContent %}
   {{ super() }}
   {{ goBack(cspNonce=cspNonce) }}
+{% endblock %}
+{% block pageBanner %}
+    {{ communicationBanner(lng, userComms, user, important = important) }}
 {% endblock %}
 {% block content %}
   <div class="parent-box">

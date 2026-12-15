@@ -4,9 +4,10 @@ import AccountHomeController from '../../../main/controllers/AccountHomeControll
 import sinon from 'sinon';
 
 const accountHomeController = new AccountHomeController();
+const user = { userId: 'test ID' };
 
 describe('Account home controller', () => {
-    it('should render account home page', () => {
+    it('should render account home page', async () => {
         const response = {
             render: () => {
                 return '';
@@ -19,16 +20,18 @@ describe('Account home controller', () => {
             'account-home': {},
         };
 
+        request.user = user;
         request.query = { verified: 'false' };
 
         const expectedData = {
             ...i18n['account-home'],
             showVerifiedBanner: 'false',
             activeVerifiedDashboard: true,
+            user: user,
         };
 
         responseMock.expects('render').once().withArgs('account-home', expectedData);
-        accountHomeController.get(request, response);
+        await accountHomeController.get(request, response);
         responseMock.verify();
     });
 });

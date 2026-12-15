@@ -61,6 +61,7 @@ describe('Get publications', () => {
 
         const expectedData = {
             ...i18n['summary-of-publications'],
+            locationId: 1,
             locationName: 'New Court',
             publications: publicationsWithName,
             court,
@@ -90,6 +91,7 @@ describe('Get publications', () => {
 
         const expectedData = {
             ...i18n['summary-of-publications'],
+            locationId: 2,
             locationName: 'New Court',
             publications: publicationsWithName,
             court,
@@ -119,6 +121,7 @@ describe('Get publications', () => {
 
         const expectedData = {
             ...i18n['summary-of-publications'],
+            locationId: 2,
             locationName: 'New Court',
             publications: publicationsWithName,
             court,

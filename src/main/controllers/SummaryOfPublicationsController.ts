@@ -12,7 +12,7 @@ export default class SummaryOfPublicationsController {
         const locationId = req.query['locationId'] as string;
 
         if (locationId && !isNaN(parseInt(locationId))) {
-            const court = await locationService.getLocationById(parseInt(locationId));
+            const court = await locationService.getLocationById(Number.parseInt(locationId));
             const locationName = locationService.findCourtName(court, req.lng, 'summary-of-publications');
             const locationMetadata = await locationService.getLocationMetadata(parseInt(locationId));
 
@@ -44,6 +44,7 @@ export default class SummaryOfPublicationsController {
             res.render('summary-of-publications', {
                 ...cloneDeep(req.i18n.getDataByLanguage(req.lng)['summary-of-publications']),
                 publications: publicationsWithName,
+                locationId: Number.parseInt(locationId),
                 locationName,
                 court,
                 noListMessageOverride,

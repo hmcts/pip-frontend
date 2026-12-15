@@ -6,7 +6,7 @@ import SystemAdminDashboardController from '../../../../main/controllers/system-
 const systemAdminDashboardController = new SystemAdminDashboardController();
 
 describe('System Admin Dashboard controller', () => {
-    it('should render system admin dashboard page', () => {
+    it('should render system admin dashboard page', async () => {
         const i18n = {
             'system-admin-dashboard': {},
         };
@@ -27,7 +27,7 @@ describe('System Admin Dashboard controller', () => {
         };
 
         responseMock.expects('render').once().withArgs('system-admin/system-admin-dashboard', expectedData);
-        systemAdminDashboardController.get(request, response);
+        await systemAdminDashboardController.get(request, response);
         responseMock.verify();
     });
 });

@@ -5,6 +5,38 @@
 {% from "govuk/components/panel/macro.njk" import govukPanel %}
 {% from "govuk/components/input/macro.njk" import govukInput %}
 {% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+
+{% macro communicationBanner(lng, userComms, user, commHtml = '', pageHtml = '', important = '') %}
+    {% set bannerHtml %}
+        {{ pageHtml | safe}}
+        {% for communication in userComms.allUsersType %}
+            <p class="govuk-body">{{ communication.welshMessage if lng === 'cy' else communication.message | safe }}</p>
+        {% endfor %}
+
+        {% if user %}
+            {% for communication in userComms.userProvenanceType %}
+                {% if user.userProvenance in communication.provenances %}
+                    <p class="govuk-body">{{ communication.welshMessage if lng === 'cy' else communication.message | safe }}</p>
+                {% endif %}
+            {% endfor %}
+
+            {% for communication in userComms.userRoleType %}
+                {% if user.roles in communication.roles %}
+                    <p class="govuk-body">{{ communication.welshMessage if lng === 'cy' else communication.message | safe }}</p>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+        {{ commHtml | safe }}
+    {% endset %}
+    {% if bannerHtml | trim | length %}
+        {{ govukNotificationBanner({
+            classes: 'govuk-!-margin-top-8 govuk-!-margin-bottom-4 full-width-notification-banner',
+            titleText: important,
+            html: bannerHtml
+        }) }}
+    {% endif %}
+{% endmacro %}
 
 {% macro submitButton(label = 'Continue', id = 'button', ariaLabel = 'Continue Button', disable = false) %}
     {{ govukButton({
