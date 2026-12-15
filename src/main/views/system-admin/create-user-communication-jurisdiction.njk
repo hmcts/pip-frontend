@@ -1,0 +1,138 @@
+{% from "../macros/common-components.njk" import goBack, submitButton, locationFilterManipulation, backButtonHistory %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+
+{% extends "../template.njk" %}
+{% block pageTitle %}
+    {{ title }}
+{% endblock %}
+{% block beforeContent %}
+    {{ super() }}
+    {{ goBack(cspNonce = cspNonce) }}
+{% endblock %}
+{% block content %}
+    {% if displayError %}
+        {{ govukErrorSummary({
+            titleText: error.title,
+            errorList: [
+                {
+                    text: error.message,
+                    href: "#Jurisdiction"
+                }
+            ]
+        }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <form method="post">
+        <div class="govuk-form-group">
+            <fieldset class="govuk-fieldset">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                    {{ jurisdictionLabel }}
+                </legend>
+                <div class="govuk-checkboxes govuk-checkboxes--small" id="Jurisdiction-checkbox" data-module="govuk-checkboxes">
+                    {% for jurisdiction, subJurisdictionsList in jurisdictionLookup %}
+                        {% set text = jurisdiction %}
+                        {% if lng == 'cy' and welshJurisdictionLookup[jurisdiction] %}
+                            {% set text = welshJurisdictionLookup[jurisdiction] %}
+                        {% endif %}
+                        {% set value = text | replace(' ', '') %}
+                        <div class="govuk-checkboxes__item">
+                            <input class="govuk-checkboxes__input Jurisdiction-{{ value }}-filter-item"
+                                   id="Jurisdiction-{{ value }}"
+                                   name="Jurisdiction" type="checkbox" value="{{ jurisdiction }}"
+                                   {% if subJurisdictions.includes(jurisdiction) %} checked {% endif %}>
+                            <label class="govuk-label govuk-checkboxes__label" for="Jurisdiction-{{ value }}">
+                                {{ text }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+            </fieldset>
+        </div>
+
+        {% for jurisdiction, subJurisdictionsList in jurisdictionLookup %}
+            {% set subItems = [] %}
+            {% for sub in subJurisdictionsList %}
+                {% set text = sub %}
+                {% if lng == 'cy' and welshJurisdictionLookup[sub] %}
+                    {% set text = welshJurisdictionLookup[sub] %}
+                {% endif %}
+                {% set _ = subItems.push({
+                    value: sub,
+                    text: text,
+                    checked: subJurisdictions.includes(sub)
+                }) %}
+            {% endfor %}
+
+            {% set label = '' %}
+            {% if jurisdiction == 'Civil' %}
+                {% set label = civilLabel %}
+            {% elif jurisdiction == 'Family' %}
+                {% set label = familyLabel %}
+            {% elif jurisdiction == 'Crime' %}
+                {% set label = crimeLabel %}
+            {% elif jurisdiction == 'Tribunal' %}
+                {% set label = tribunalLabel %}
+            {% endif %}
+
+            <div id="{{ jurisdiction }}-filter-group" class="{% if not subJurisdictions.includes(jurisdiction) %}always-hide{% endif %}">
+                <div class="govuk-form-group">
+                    <fieldset class="govuk-fieldset">
+                        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                            <h2 class="govuk-fieldset__heading">
+                                {{ label }}
+                            </h2>
+                        </legend>
+                        {{ govukCheckboxes({
+                            idPrefix: jurisdiction,
+                            name: jurisdiction,
+                            classes: "govuk-checkboxes--small",
+                            items: subItems
+                        }) }}
+                    </fieldset>
+                </div>
+            </div>
+        {% endfor %}
+
+        {{ submitButton(continueButton) }}
+    </form>
+{% endblock %}
+
+{% block bodyEnd %}
+    {{ super() }}
+    <script nonce="{{ cspNonce }}">
+        ['Civil', 'Family', 'Crime', 'Tribunal'].forEach(
+            filter => handleJurisdictionTypeFilterDisplay(filter, "{{ lng }}")
+        );
+
+        function handleJurisdictionTypeFilterDisplay(key, lng) {
+            const itemValue = getItemValue(key, lng);
+            const filterItem = '.Jurisdiction-' + itemValue + '-filter-item';
+
+            document.querySelectorAll(filterItem).forEach(item => {
+                item.addEventListener('click', function() {
+                    const checkbox = 'input[id="Jurisdiction-' + itemValue + '"]:checked'
+                    const checked = document.querySelectorAll(checkbox).length;
+                    const filterGroup = document.getElementById(key + '-filter-group');
+
+                    if (checked == filterGroup.classList.contains('always-hide')) {
+                        filterGroup.classList.toggle("always-hide");
+                    }
+                });
+            });
+        }
+
+        function getItemValue(key, lng) {
+            const jurisdictionMap = new Map([
+                ['Civil', 'Sifil'],
+                ['Family', 'Teulu'],
+                ['Crime', 'Troseddau'],
+                ['Tribunal', 'Tribiwnlys']
+            ]);
+            return (lng == 'cy' ? jurisdictionMap.get(key): key).replace(/\s+/g, '');
+        }
+    </script>
+    {{ backButtonHistory(cspNonce) }}
+{% endblock %}

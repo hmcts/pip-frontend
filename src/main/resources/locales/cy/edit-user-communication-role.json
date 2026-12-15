@@ -1,0 +1,16 @@
+{
+    "title": "Edit user communication - Selected User Role - Court and Tribunal Hearings - GOV.UK",
+    "heading": "User roles",
+    "rolesLabel": "User roles",
+    "roles": {
+        "INTERNAL_ADMIN_CTSC": "CTSC Admin",
+        "INTERNAL_ADMIN_LOCAL": "Local Admin",
+        "SYSTEM_ADMIN": "System Admin",
+        "VERIFIED": "Verified"
+    },
+    "continueButton": "Parhau",
+    "error": {
+        "title": "Mae yna broblem",
+        "message": "Dewiswch o leiaf un rôl defnyddiwr"
+    }
+}
