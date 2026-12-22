@@ -113,9 +113,7 @@ export const clearUserCommunications = async (messagePrefix: string) => {
     };
 
     try {
-        const response = await superagent
-            .get(`${testConfig.ACCOUNT_MANAGEMENT_BASE_URL}/communication`)
-            .set(headers);
+        const response = await superagent.get(`${testConfig.ACCOUNT_MANAGEMENT_BASE_URL}/communication`).set(headers);
 
         for (const communication of response.body) {
             if (communication.message?.startsWith(messagePrefix)) {

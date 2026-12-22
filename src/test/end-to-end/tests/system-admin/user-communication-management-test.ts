@@ -130,88 +130,94 @@ Scenario('I as a system admin should see validation errors and be able to cancel
     I.logoutSsoSystemAdmin();
 });
 
-Scenario('I as a system admin should be able to create, edit and delete a communication for all users', async ({ I }) => {
-    const message = newMessage('Original');
-    const updatedMessage = newMessage('Changed');
+Scenario(
+    'I as a system admin should be able to create, edit and delete a communication for all users',
+    async ({ I }) => {
+        const message = newMessage('Original');
+        const updatedMessage = newMessage('Changed');
 
-    I.loginAsSsoSystemAdmin();
-    openManagementPage(I);
+        I.loginAsSsoSystemAdmin();
+        openManagementPage(I);
 
-    // Create
-    startCreate(I, message, 'All Users', newMessage('Welsh'));
-    confirmCreate(I);
-    I.see('All users', row(message));
+        // Create
+        startCreate(I, message, 'All Users', newMessage('Welsh'));
+        confirmCreate(I);
+        I.see('All users', row(message));
 
-    // Edit
-    I.click(row(message).find('a').withText('Edit'));
-    I.waitForText('Edit communication');
-    I.seeInField('#bannerMessage', message);
-    I.fillField('#bannerMessage', updatedMessage);
-    I.click('Continue');
-    I.waitForText('Summary');
-    I.see(updatedMessage);
-    I.click('Confirm');
-    I.waitForText('Communication banner updated');
-    backToManagementPage(I);
-    I.see(updatedMessage);
-    I.dontSee(message);
+        // Edit
+        I.click(row(message).find('a').withText('Edit'));
+        I.waitForText('Edit communication');
+        I.seeInField('#bannerMessage', message);
+        I.fillField('#bannerMessage', updatedMessage);
+        I.click('Continue');
+        I.waitForText('Summary');
+        I.see(updatedMessage);
+        I.click('Confirm');
+        I.waitForText('Communication banner updated');
+        backToManagementPage(I);
+        I.see(updatedMessage);
+        I.dontSee(message);
 
-    // Delete
-    deleteCommunication(I, updatedMessage);
+        // Delete
+        deleteCommunication(I, updatedMessage);
 
-    I.logoutSsoSystemAdmin();
-});
+        I.logoutSsoSystemAdmin();
+    }
+);
 
-Scenario('I as a system admin should be able to create communications for a role, provenance and venue', async ({ I }) => {
-    const roleMessage = newMessage('Role');
-    const provenanceMessage = newMessage('Provenance');
-    const venueMessage = newMessage('Venue');
+Scenario(
+    'I as a system admin should be able to create communications for a role, provenance and venue',
+    async ({ I }) => {
+        const roleMessage = newMessage('Role');
+        const provenanceMessage = newMessage('Provenance');
+        const venueMessage = newMessage('Venue');
 
-    const locationId = randomData.getRandomLocationId();
-    const locationName = testConfig.TEST_SUITE_PREFIX + randomData.getRandomString();
-    await createLocation(locationId, locationName);
+        const locationId = randomData.getRandomLocationId();
+        const locationName = testConfig.TEST_SUITE_PREFIX + randomData.getRandomString();
+        await createLocation(locationId, locationName);
 
-    I.loginAsSsoSystemAdmin();
-    openManagementPage(I);
+        I.loginAsSsoSystemAdmin();
+        openManagementPage(I);
 
-    // Selected user role
-    startCreate(I, roleMessage, 'Selected User Role');
-    I.waitForText('Verified');
-    I.checkOption('Verified');
-    I.click('Continue');
-    I.waitForText('Summary');
-    I.see('User role');
-    I.see('Verified');
-    confirmCreate(I);
-    I.see('User role', row(roleMessage));
-    I.see('Verified', row(roleMessage));
+        // Selected user role
+        startCreate(I, roleMessage, 'Selected User Role');
+        I.waitForText('Verified');
+        I.checkOption('Verified');
+        I.click('Continue');
+        I.waitForText('Summary');
+        I.see('User role');
+        I.see('Verified');
+        confirmCreate(I);
+        I.see('User role', row(roleMessage));
+        I.see('Verified', row(roleMessage));
 
-    // Selected user provenance
-    startCreate(I, provenanceMessage, 'Selected User Provenance');
-    I.waitForText('SSO');
-    I.checkOption('SSO');
-    I.click('Continue');
-    I.waitForText('Summary');
-    I.see('User provenance');
-    confirmCreate(I);
-    I.see('User provenance', row(provenanceMessage));
-    I.see('SSO', row(provenanceMessage));
+        // Selected user provenance
+        startCreate(I, provenanceMessage, 'Selected User Provenance');
+        I.waitForText('SSO');
+        I.checkOption('SSO');
+        I.click('Continue');
+        I.waitForText('Summary');
+        I.see('User provenance');
+        confirmCreate(I);
+        I.see('User provenance', row(provenanceMessage));
+        I.see('SSO', row(provenanceMessage));
 
-    // Selected venue
-    startCreate(I, venueMessage, 'Selected Venue');
-    I.waitForText('Selected Venue');
-    I.checkOption(locationName);
-    I.click('Continue');
-    I.waitForText('Summary');
-    I.see(locationName);
-    confirmCreate(I);
-    I.see('Venue', row(venueMessage));
-    I.see(locationName, row(venueMessage));
+        // Selected venue
+        startCreate(I, venueMessage, 'Selected Venue');
+        I.waitForText('Selected Venue');
+        I.checkOption(locationName);
+        I.click('Continue');
+        I.waitForText('Summary');
+        I.see(locationName);
+        confirmCreate(I);
+        I.see('Venue', row(venueMessage));
+        I.see(locationName, row(venueMessage));
 
-    // Delete them through the UI (the After hook is the safety net if anything above fails)
-    deleteCommunication(I, roleMessage);
-    deleteCommunication(I, provenanceMessage);
-    deleteCommunication(I, venueMessage);
+        // Delete them through the UI (the After hook is the safety net if anything above fails)
+        deleteCommunication(I, roleMessage);
+        deleteCommunication(I, provenanceMessage);
+        deleteCommunication(I, venueMessage);
 
-    I.logoutSsoSystemAdmin();
-});
+        I.logoutSsoSystemAdmin();
+    }
+);
