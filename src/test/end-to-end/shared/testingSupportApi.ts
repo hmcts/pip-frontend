@@ -105,6 +105,31 @@ const clearAllMediaApplicationsByTestPrefix = async (testSuitePrefix: string) =>
     }
 };
 
+export const clearUserCommunications = async (messagePrefix: string) => {
+    const token = await getAccountManagementCredentials('');
+    const headers = {
+        Authorization: 'Bearer ' + token.access_token,
+        'x-requester-id': `${testConfig.SSO_TEST_SYSTEM_ADMIN_USER_ID}`,
+    };
+
+    try {
+        const response = await superagent
+            .get(`${testConfig.ACCOUNT_MANAGEMENT_BASE_URL}/communication`)
+            .set(headers);
+
+        for (const communication of response.body) {
+            if (communication.message?.startsWith(messagePrefix)) {
+                await superagent
+                    .delete(`${testConfig.ACCOUNT_MANAGEMENT_BASE_URL}/communication/${communication.id}`)
+                    .set(headers);
+            }
+        }
+    } catch (e) {
+        e.message = `Failed to clear user communications, http-status: ${e.response?.status}: ${e.message}`;
+        throw e;
+    }
+};
+
 export const createSubscription = async (locationId: string, locationName: string, userId: string) => {
     const token = await getAccountManagementCredentials('');
     const payload = {

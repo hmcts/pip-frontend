@@ -20,6 +20,7 @@ class TestingSupportApi extends Helper implements TestingSupportAPI {
     uploadFlatFile = TestingSupportAPI.uploadFlatFile;
     clearThirdPartyUserData = TestingSupportAPI.clearThirdPartyUserData;
     createThirdPartyApiUser = TestingSupportAPI.createThirdPartyApiUser;
+    clearUserCommunications = TestingSupportAPI.clearUserCommunications;
 }
 
 export = TestingSupportApi;
