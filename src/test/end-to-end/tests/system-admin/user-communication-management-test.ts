@@ -128,7 +128,7 @@ Scenario('I as a system admin should see validation errors and be able to cancel
     // The "Existing" banner is removed by the After hook
 
     I.logoutSsoSystemAdmin();
-});
+}).tag('@Nightly');
 
 Scenario(
     'I as a system admin should be able to create, edit and delete a communication for all users',
@@ -220,4 +220,4 @@ Scenario(
 
         I.logoutSsoSystemAdmin();
     }
-);
+).tag('@Nightly');
